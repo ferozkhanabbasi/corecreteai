@@ -1,0 +1,2035 @@
+[
+    {
+        "label": "runpy",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "runpy",
+        "description": "runpy",
+        "detail": "runpy",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "site",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "site",
+        "description": "site",
+        "detail": "site",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "field",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "Set",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Iterator",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Iterator",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "timedelta",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "uuid",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "uuid",
+        "description": "uuid",
+        "detail": "uuid",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "Document",
+        "importPath": "docx",
+        "description": "docx",
+        "isExtraImport": true,
+        "detail": "docx",
+        "documentation": {}
+    },
+    {
+        "label": "PyPDFLoader",
+        "importPath": "langchain_community.document_loaders",
+        "description": "langchain_community.document_loaders",
+        "isExtraImport": true,
+        "detail": "langchain_community.document_loaders",
+        "documentation": {}
+    },
+    {
+        "label": "RecursiveCharacterTextSplitter",
+        "importPath": "langchain.text_splitter",
+        "description": "langchain.text_splitter",
+        "isExtraImport": true,
+        "detail": "langchain.text_splitter",
+        "documentation": {}
+    },
+    {
+        "label": "Document",
+        "importPath": "langchain.schema",
+        "description": "langchain.schema",
+        "isExtraImport": true,
+        "detail": "langchain.schema",
+        "documentation": {}
+    },
+    {
+        "label": "Document",
+        "importPath": "langchain.schema",
+        "description": "langchain.schema",
+        "isExtraImport": true,
+        "detail": "langchain.schema",
+        "documentation": {}
+    },
+    {
+        "label": "OpenAIEmbeddings",
+        "importPath": "langchain_openai",
+        "description": "langchain_openai",
+        "isExtraImport": true,
+        "detail": "langchain_openai",
+        "documentation": {}
+    },
+    {
+        "label": "ChatOpenAI",
+        "importPath": "langchain_openai",
+        "description": "langchain_openai",
+        "isExtraImport": true,
+        "detail": "langchain_openai",
+        "documentation": {}
+    },
+    {
+        "label": "HumanMessage",
+        "importPath": "langchain_core.messages",
+        "description": "langchain_core.messages",
+        "isExtraImport": true,
+        "detail": "langchain_core.messages",
+        "documentation": {}
+    },
+    {
+        "label": "SystemMessage",
+        "importPath": "langchain_core.messages",
+        "description": "langchain_core.messages",
+        "isExtraImport": true,
+        "detail": "langchain_core.messages",
+        "documentation": {}
+    },
+    {
+        "label": "BaseCallbackHandler",
+        "importPath": "langchain_core.callbacks",
+        "description": "langchain_core.callbacks",
+        "isExtraImport": true,
+        "detail": "langchain_core.callbacks",
+        "documentation": {}
+    },
+    {
+        "label": "FAISS",
+        "importPath": "langchain_community.vectorstores",
+        "description": "langchain_community.vectorstores",
+        "isExtraImport": true,
+        "detail": "langchain_community.vectorstores",
+        "documentation": {}
+    },
+    {
+        "label": "hashlib",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "hashlib",
+        "description": "hashlib",
+        "detail": "hashlib",
+        "documentation": {}
+    },
+    {
+        "label": "time",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "time",
+        "description": "time",
+        "detail": "time",
+        "documentation": {}
+    },
+    {
+        "label": "wraps",
+        "importPath": "functools",
+        "description": "functools",
+        "isExtraImport": true,
+        "detail": "functools",
+        "documentation": {}
+    },
+    {
+        "label": "pickle",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pickle",
+        "description": "pickle",
+        "detail": "pickle",
+        "documentation": {}
+    },
+    {
+        "label": "shutil",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "shutil",
+        "description": "shutil",
+        "detail": "shutil",
+        "documentation": {}
+    },
+    {
+        "label": "logging",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "logging",
+        "description": "logging",
+        "detail": "logging",
+        "documentation": {}
+    },
+    {
+        "label": "RotatingFileHandler",
+        "importPath": "logging.handlers",
+        "description": "logging.handlers",
+        "isExtraImport": true,
+        "detail": "logging.handlers",
+        "documentation": {}
+    },
+    {
+        "label": "RotatingFileHandler",
+        "importPath": "logging.handlers",
+        "description": "logging.handlers",
+        "isExtraImport": true,
+        "detail": "logging.handlers",
+        "documentation": {}
+    },
+    {
+        "label": "re",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "re",
+        "description": "re",
+        "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "jsonify",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "url_for",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "session",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "send_file",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "send_file",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "abort",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "psutil",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "psutil",
+        "description": "psutil",
+        "detail": "psutil",
+        "documentation": {}
+    },
+    {
+        "label": "secure_filename",
+        "importPath": "werkzeug.utils",
+        "description": "werkzeug.utils",
+        "isExtraImport": true,
+        "detail": "werkzeug.utils",
+        "documentation": {}
+    },
+    {
+        "label": "secure_filename",
+        "importPath": "werkzeug.utils",
+        "description": "werkzeug.utils",
+        "isExtraImport": true,
+        "detail": "werkzeug.utils",
+        "documentation": {}
+    },
+    {
+        "label": "check_password_hash",
+        "importPath": "werkzeug.security",
+        "description": "werkzeug.security",
+        "isExtraImport": true,
+        "detail": "werkzeug.security",
+        "documentation": {}
+    },
+    {
+        "label": "generate_password_hash",
+        "importPath": "werkzeug.security",
+        "description": "werkzeug.security",
+        "isExtraImport": true,
+        "detail": "werkzeug.security",
+        "documentation": {}
+    },
+    {
+        "label": "RAGSystem",
+        "importPath": "rag_system",
+        "description": "rag_system",
+        "isExtraImport": true,
+        "detail": "rag_system",
+        "documentation": {}
+    },
+    {
+        "label": "threading",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "threading",
+        "description": "threading",
+        "detail": "threading",
+        "documentation": {}
+    },
+    {
+        "label": "queue",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "queue",
+        "description": "queue",
+        "detail": "queue",
+        "documentation": {}
+    },
+    {
+        "label": "VideoFileClip",
+        "importPath": "moviepy.editor",
+        "description": "moviepy.editor",
+        "isExtraImport": true,
+        "detail": "moviepy.editor",
+        "documentation": {}
+    },
+    {
+        "label": "OpenAI",
+        "importPath": "openai",
+        "description": "openai",
+        "isExtraImport": true,
+        "detail": "openai",
+        "documentation": {}
+    },
+    {
+        "label": "RAGSystem",
+        "importPath": "src.rag_system",
+        "description": "src.rag_system",
+        "isExtraImport": true,
+        "detail": "src.rag_system",
+        "documentation": {}
+    },
+    {
+        "label": "recover_rag_system",
+        "importPath": "src.rag_system",
+        "description": "src.rag_system",
+        "isExtraImport": true,
+        "detail": "src.rag_system",
+        "documentation": {}
+    },
+    {
+        "label": "bin_dir",
+        "kind": 5,
+        "importPath": ".venv.Scripts.activate_this",
+        "description": ".venv.Scripts.activate_this",
+        "peekOfCode": "bin_dir = os.path.dirname(abs_file)\nbase = bin_dir[: -len(\"Scripts\") - 1]  # strip away the bin part from the __file__, plus the path separator\n# prepend bin to PATH (this file is inside the bin directory)\nos.environ[\"PATH\"] = os.pathsep.join([bin_dir, *os.environ.get(\"PATH\", \"\").split(os.pathsep)])\nos.environ[\"VIRTUAL_ENV\"] = base  # virtual env is right above bin directory\nos.environ[\"VIRTUAL_ENV_PROMPT\"] = \"ConcreateAI\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"..\\\\Lib\\\\site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))",
+        "detail": ".venv.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "base",
+        "kind": 5,
+        "importPath": ".venv.Scripts.activate_this",
+        "description": ".venv.Scripts.activate_this",
+        "peekOfCode": "base = bin_dir[: -len(\"Scripts\") - 1]  # strip away the bin part from the __file__, plus the path separator\n# prepend bin to PATH (this file is inside the bin directory)\nos.environ[\"PATH\"] = os.pathsep.join([bin_dir, *os.environ.get(\"PATH\", \"\").split(os.pathsep)])\nos.environ[\"VIRTUAL_ENV\"] = base  # virtual env is right above bin directory\nos.environ[\"VIRTUAL_ENV_PROMPT\"] = \"ConcreateAI\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"..\\\\Lib\\\\site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path)",
+        "detail": ".venv.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "os.environ[\"PATH\"]",
+        "kind": 5,
+        "importPath": ".venv.Scripts.activate_this",
+        "description": ".venv.Scripts.activate_this",
+        "peekOfCode": "os.environ[\"PATH\"] = os.pathsep.join([bin_dir, *os.environ.get(\"PATH\", \"\").split(os.pathsep)])\nos.environ[\"VIRTUAL_ENV\"] = base  # virtual env is right above bin directory\nos.environ[\"VIRTUAL_ENV_PROMPT\"] = \"ConcreateAI\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"..\\\\Lib\\\\site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path)\nsys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix",
+        "detail": ".venv.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "os.environ[\"VIRTUAL_ENV\"]",
+        "kind": 5,
+        "importPath": ".venv.Scripts.activate_this",
+        "description": ".venv.Scripts.activate_this",
+        "peekOfCode": "os.environ[\"VIRTUAL_ENV\"] = base  # virtual env is right above bin directory\nos.environ[\"VIRTUAL_ENV_PROMPT\"] = \"ConcreateAI\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"..\\\\Lib\\\\site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path)\nsys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": ".venv.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "os.environ[\"VIRTUAL_ENV_PROMPT\"]",
+        "kind": 5,
+        "importPath": ".venv.Scripts.activate_this",
+        "description": ".venv.Scripts.activate_this",
+        "peekOfCode": "os.environ[\"VIRTUAL_ENV_PROMPT\"] = \"ConcreateAI\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"..\\\\Lib\\\\site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path)\nsys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": ".venv.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "prev_length",
+        "kind": 5,
+        "importPath": ".venv.Scripts.activate_this",
+        "description": ".venv.Scripts.activate_this",
+        "peekOfCode": "prev_length = len(sys.path)\nfor lib in \"..\\\\Lib\\\\site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path)\nsys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": ".venv.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "sys.path[:]",
+        "kind": 5,
+        "importPath": ".venv.Scripts.activate_this",
+        "description": ".venv.Scripts.activate_this",
+        "peekOfCode": "sys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": ".venv.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "sys.real_prefix",
+        "kind": 5,
+        "importPath": ".venv.Scripts.activate_this",
+        "description": ".venv.Scripts.activate_this",
+        "peekOfCode": "sys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": ".venv.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "sys.prefix",
+        "kind": 5,
+        "importPath": ".venv.Scripts.activate_this",
+        "description": ".venv.Scripts.activate_this",
+        "peekOfCode": "sys.prefix = base",
+        "detail": ".venv.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "Settings",
+        "kind": 6,
+        "importPath": "src.config.settings",
+        "description": "src.config.settings",
+        "peekOfCode": "class Settings:\n    \"\"\"Application settings and configuration.\"\"\"\n    # OpenAI Configuration\n    openai_api_key: str = os.getenv('OPENAI_API_KEY', '')\n    embedding_model: str = \"text-embedding-3-large\"\n    chat_model: str = \"gpt-4\"\n    # File Configuration\n    data_dir: str = \"data\"\n    upload_folder: str = \"uploads\"\n    logs_folder: str = \"logs\"",
+        "detail": "src.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "kind": 5,
+        "importPath": "src.config.settings",
+        "description": "src.config.settings",
+        "peekOfCode": "settings = Settings()",
+        "detail": "src.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "Document",
+        "kind": 6,
+        "importPath": "src.models.entities",
+        "description": "src.models.entities",
+        "peekOfCode": "class Document:\n    \"\"\"Represents a document in the RAG system.\"\"\"\n    id: str\n    filename: str\n    category: str\n    upload_time: str\n    chunk_count: int\n    file_type: str\n    file_path: str = \"\"\n    video_file_path: Optional[str] = None",
+        "detail": "src.models.entities",
+        "documentation": {}
+    },
+    {
+        "label": "Category",
+        "kind": 6,
+        "importPath": "src.models.entities",
+        "description": "src.models.entities",
+        "peekOfCode": "class Category:\n    \"\"\"Represents a category in the RAG system.\"\"\"\n    id: str\n    name: str\n    description: str\n    created_at: str\n    updated_at: str\n    document_count: int = 0\n    @classmethod\n    def create_new(cls, name: str, description: str = \"\") -> 'Category':",
+        "detail": "src.models.entities",
+        "documentation": {}
+    },
+    {
+        "label": "QueryResult",
+        "kind": 6,
+        "importPath": "src.models.entities",
+        "description": "src.models.entities",
+        "peekOfCode": "class QueryResult:\n    \"\"\"Represents the result of a RAG query.\"\"\"\n    answer: str\n    sources: List[Dict[str, Any]]\n    query: str = \"\"\n    category: str = \"\"\n    timestamp: str = field(default_factory=lambda: datetime.now().isoformat())\n    def to_dict(self) -> Dict[str, Any]:\n        \"\"\"Convert query result to dictionary for JSON serialization.\"\"\"\n        return {",
+        "detail": "src.models.entities",
+        "documentation": {}
+    },
+    {
+        "label": "DocumentChunk",
+        "kind": 6,
+        "importPath": "src.models.entities",
+        "description": "src.models.entities",
+        "peekOfCode": "class DocumentChunk:\n    \"\"\"Represents a chunk of a document.\"\"\"\n    doc_id: str\n    filename: str\n    category: str\n    chunk_id: int\n    content: str\n    metadata: Dict[str, Any] = field(default_factory=dict)\n    def to_langchain_document(self):\n        \"\"\"Convert to LangChain Document format.\"\"\"",
+        "detail": "src.models.entities",
+        "documentation": {}
+    },
+    {
+        "label": "SystemStatus",
+        "kind": 6,
+        "importPath": "src.models.entities",
+        "description": "src.models.entities",
+        "peekOfCode": "class SystemStatus:\n    \"\"\"Represents the overall system status.\"\"\"\n    categories: List[str]\n    total_documents: int\n    vector_stores_loaded: List[str]\n    documents_by_category: Dict[str, int]\n    vector_counts_by_category: Dict[str, int]\n    faiss_files_status: Dict[str, Dict[str, bool]]\n    is_healthy: bool = True\n    issues: List[str] = field(default_factory=list)",
+        "detail": "src.models.entities",
+        "documentation": {}
+    },
+    {
+        "label": "CategoryManager",
+        "kind": 6,
+        "importPath": "src.services.category_service",
+        "description": "src.services.category_service",
+        "peekOfCode": "class CategoryManager:\n    \"\"\"Service for managing document categories.\"\"\"\n    def __init__(self):\n        \"\"\"Initialize category manager.\"\"\"\n        self.categories: Dict[str, Category] = {}\n        # Ensure data directory exists\n        ensure_directory_exists(settings.data_dir)\n        # Load existing categories\n        self._load_categories()\n        logger.info(f\"Category manager initialized with {len(self.categories)} categories\")",
+        "detail": "src.services.category_service",
+        "documentation": {}
+    },
+    {
+        "label": "logger",
+        "kind": 5,
+        "importPath": "src.services.category_service",
+        "description": "src.services.category_service",
+        "peekOfCode": "logger = get_logger(__name__)\nclass CategoryManager:\n    \"\"\"Service for managing document categories.\"\"\"\n    def __init__(self):\n        \"\"\"Initialize category manager.\"\"\"\n        self.categories: Dict[str, Category] = {}\n        # Ensure data directory exists\n        ensure_directory_exists(settings.data_dir)\n        # Load existing categories\n        self._load_categories()",
+        "detail": "src.services.category_service",
+        "documentation": {}
+    },
+    {
+        "label": "DocumentManager",
+        "kind": 6,
+        "importPath": "src.services.document_manager",
+        "description": "src.services.document_manager",
+        "peekOfCode": "class DocumentManager:\n    \"\"\"Service for managing document metadata.\"\"\"\n    def __init__(self):\n        \"\"\"Initialize document manager.\"\"\"\n        self.documents: Dict[str, Document] = {}\n        # Ensure data directory exists\n        ensure_directory_exists(settings.data_dir)\n        # Load existing documents\n        self._load_documents()\n        logger.info(f\"Document manager initialized with {len(self.documents)} documents\")",
+        "detail": "src.services.document_manager",
+        "documentation": {}
+    },
+    {
+        "label": "logger",
+        "kind": 5,
+        "importPath": "src.services.document_manager",
+        "description": "src.services.document_manager",
+        "peekOfCode": "logger = get_logger(__name__)\nclass DocumentManager:\n    \"\"\"Service for managing document metadata.\"\"\"\n    def __init__(self):\n        \"\"\"Initialize document manager.\"\"\"\n        self.documents: Dict[str, Document] = {}\n        # Ensure data directory exists\n        ensure_directory_exists(settings.data_dir)\n        # Load existing documents\n        self._load_documents()",
+        "detail": "src.services.document_manager",
+        "documentation": {}
+    },
+    {
+        "label": "DocumentProcessor",
+        "kind": 6,
+        "importPath": "src.services.document_service",
+        "description": "src.services.document_service",
+        "peekOfCode": "class DocumentProcessor:\n    \"\"\"Enhanced service for processing and chunking documents with optimal strategies.\"\"\"\n    def __init__(self):\n        \"\"\"Initialize document processor with multiple text splitters.\"\"\"\n        # Primary splitter - optimized recursive character splitter\n        self.recursive_splitter = RecursiveCharacterTextSplitter(\n            chunk_size=settings.chunk_size,\n            chunk_overlap=settings.chunk_overlap,\n            length_function=len,\n            separators=[\"\\n\\n\", \"\\n\", \". \", \" \", \"\"],",
+        "detail": "src.services.document_service",
+        "documentation": {}
+    },
+    {
+        "label": "logger",
+        "kind": 5,
+        "importPath": "src.services.document_service",
+        "description": "src.services.document_service",
+        "peekOfCode": "logger = get_logger(__name__)\nclass DocumentProcessor:\n    \"\"\"Enhanced service for processing and chunking documents with optimal strategies.\"\"\"\n    def __init__(self):\n        \"\"\"Initialize document processor with multiple text splitters.\"\"\"\n        # Primary splitter - optimized recursive character splitter\n        self.recursive_splitter = RecursiveCharacterTextSplitter(\n            chunk_size=settings.chunk_size,\n            chunk_overlap=settings.chunk_overlap,\n            length_function=len,",
+        "detail": "src.services.document_service",
+        "documentation": {}
+    },
+    {
+        "label": "StreamingCallbackHandler",
+        "kind": 6,
+        "importPath": "src.services.openai_service",
+        "description": "src.services.openai_service",
+        "peekOfCode": "class StreamingCallbackHandler(BaseCallbackHandler):\n    \"\"\"Callback handler for streaming responses.\"\"\"\n    def __init__(self):\n        self.tokens = []\n    def on_llm_new_token(self, token: str, **kwargs) -> None:\n        \"\"\"Handle new token from LLM.\"\"\"\n        self.tokens.append(token)\nclass OpenAIService:\n    \"\"\"Service for handling OpenAI API interactions using LangChain.\"\"\"\n    def __init__(self, api_key: str | None = None):",
+        "detail": "src.services.openai_service",
+        "documentation": {}
+    },
+    {
+        "label": "OpenAIService",
+        "kind": 6,
+        "importPath": "src.services.openai_service",
+        "description": "src.services.openai_service",
+        "peekOfCode": "class OpenAIService:\n    \"\"\"Service for handling OpenAI API interactions using LangChain.\"\"\"\n    def __init__(self, api_key: str | None = None):\n        \"\"\"\n        Initialize OpenAI service.\n        Args:\n            api_key: OpenAI API key, defaults to settings value\n        \"\"\"\n        self.api_key = api_key or settings.openai_api_key\n        if not self.api_key:",
+        "detail": "src.services.openai_service",
+        "documentation": {}
+    },
+    {
+        "label": "logger",
+        "kind": 5,
+        "importPath": "src.services.openai_service",
+        "description": "src.services.openai_service",
+        "peekOfCode": "logger = get_logger(__name__)\nclass StreamingCallbackHandler(BaseCallbackHandler):\n    \"\"\"Callback handler for streaming responses.\"\"\"\n    def __init__(self):\n        self.tokens = []\n    def on_llm_new_token(self, token: str, **kwargs) -> None:\n        \"\"\"Handle new token from LLM.\"\"\"\n        self.tokens.append(token)\nclass OpenAIService:\n    \"\"\"Service for handling OpenAI API interactions using LangChain.\"\"\"",
+        "detail": "src.services.openai_service",
+        "documentation": {}
+    },
+    {
+        "label": "VectorStoreManager",
+        "kind": 6,
+        "importPath": "src.services.vector_service",
+        "description": "src.services.vector_service",
+        "peekOfCode": "class VectorStoreManager:\n    \"\"\"Service for managing FAISS vector stores.\"\"\"\n    def __init__(self, openai_service: OpenAIService):\n        \"\"\"\n        Initialize vector store manager.\n        Args:\n            openai_service: OpenAI service for embeddings\n        \"\"\"\n        self.openai_service = openai_service\n        self.embeddings = openai_service.get_embeddings()",
+        "detail": "src.services.vector_service",
+        "documentation": {}
+    },
+    {
+        "label": "logger",
+        "kind": 5,
+        "importPath": "src.services.vector_service",
+        "description": "src.services.vector_service",
+        "peekOfCode": "logger = get_logger(__name__)\nclass VectorStoreManager:\n    \"\"\"Service for managing FAISS vector stores.\"\"\"\n    def __init__(self, openai_service: OpenAIService):\n        \"\"\"\n        Initialize vector store manager.\n        Args:\n            openai_service: OpenAI service for embeddings\n        \"\"\"\n        self.openai_service = openai_service",
+        "detail": "src.services.vector_service",
+        "documentation": {}
+    },
+    {
+        "label": "SimpleCache",
+        "kind": 6,
+        "importPath": "src.utils.cache_utils",
+        "description": "src.utils.cache_utils",
+        "peekOfCode": "class SimpleCache:\n    \"\"\"Simple in-memory cache with TTL support.\"\"\"\n    def __init__(self, max_size: int = 1000, default_ttl: int = 3600):\n        \"\"\"\n        Initialize cache.\n        Args:\n            max_size: Maximum number of items in cache\n            default_ttl: Default time-to-live in seconds\n        \"\"\"\n        self.cache: Dict[str, Dict[str, Any]] = {}",
+        "detail": "src.utils.cache_utils",
+        "documentation": {}
+    },
+    {
+        "label": "QueryCache",
+        "kind": 6,
+        "importPath": "src.utils.cache_utils",
+        "description": "src.utils.cache_utils",
+        "peekOfCode": "class QueryCache:\n    \"\"\"Specialized cache for query results.\"\"\"\n    def __init__(self, max_size: int = 500, ttl: int = 1800):  # 30 minutes default\n        \"\"\"Initialize query cache.\"\"\"\n        self.cache = SimpleCache(max_size, ttl)\n    def get_query_result(self, query: str, category: str, k: int = 5) -> Optional[List]:\n        \"\"\"Get cached query result.\"\"\"\n        key = self.cache._generate_key(query.lower().strip(), category, k)\n        result = self.cache.get(key)\n        if result:",
+        "detail": "src.utils.cache_utils",
+        "documentation": {}
+    },
+    {
+        "label": "EmbeddingCache",
+        "kind": 6,
+        "importPath": "src.utils.cache_utils",
+        "description": "src.utils.cache_utils",
+        "peekOfCode": "class EmbeddingCache:\n    \"\"\"Cache for text embeddings to avoid recomputation.\"\"\"\n    def __init__(self, cache_dir: str = \"data/embedding_cache\", max_size: int = 10000):\n        \"\"\"Initialize embedding cache.\"\"\"\n        self.cache_dir = cache_dir\n        self.max_size = max_size\n        os.makedirs(cache_dir, exist_ok=True)\n        # In-memory cache for frequently used embeddings\n        self.memory_cache = SimpleCache(max_size=1000, default_ttl=7200)  # 2 hours\n    def _get_text_hash(self, text: str) -> str:",
+        "detail": "src.utils.cache_utils",
+        "documentation": {}
+    },
+    {
+        "label": "cached_query",
+        "kind": 2,
+        "importPath": "src.utils.cache_utils",
+        "description": "src.utils.cache_utils",
+        "peekOfCode": "def cached_query(ttl: int = 1800):\n    \"\"\"Decorator for caching query results.\"\"\"\n    def decorator(func):\n        @wraps(func)\n        def wrapper(*args, **kwargs):\n            # Extract query parameters for cache key\n            query = kwargs.get('query') or (args[1] if len(args) > 1 else None)\n            category = kwargs.get('category') or (args[2] if len(args) > 2 else None)\n            k = kwargs.get('k', 5)\n            if not query or not category:",
+        "detail": "src.utils.cache_utils",
+        "documentation": {}
+    },
+    {
+        "label": "clear_cache_for_category",
+        "kind": 2,
+        "importPath": "src.utils.cache_utils",
+        "description": "src.utils.cache_utils",
+        "peekOfCode": "def clear_cache_for_category(category: str) -> None:\n    \"\"\"Clear all cached data for a category.\"\"\"\n    query_cache.clear_category(category)\n    logger.info(f\"Cleared cache for category: {category}\")\ndef get_cache_stats() -> Dict[str, Any]:\n    \"\"\"Get cache statistics.\"\"\"\n    return {\n        'query_cache_size': query_cache.cache.size(),\n        'memory_cache_size': embedding_cache.memory_cache.size(),\n        'query_cache_max_size': query_cache.cache.max_size,",
+        "detail": "src.utils.cache_utils",
+        "documentation": {}
+    },
+    {
+        "label": "get_cache_stats",
+        "kind": 2,
+        "importPath": "src.utils.cache_utils",
+        "description": "src.utils.cache_utils",
+        "peekOfCode": "def get_cache_stats() -> Dict[str, Any]:\n    \"\"\"Get cache statistics.\"\"\"\n    return {\n        'query_cache_size': query_cache.cache.size(),\n        'memory_cache_size': embedding_cache.memory_cache.size(),\n        'query_cache_max_size': query_cache.cache.max_size,\n        'embedding_cache_dir': embedding_cache.cache_dir\n    }",
+        "detail": "src.utils.cache_utils",
+        "documentation": {}
+    },
+    {
+        "label": "logger",
+        "kind": 5,
+        "importPath": "src.utils.cache_utils",
+        "description": "src.utils.cache_utils",
+        "peekOfCode": "logger = get_logger(__name__)\nclass SimpleCache:\n    \"\"\"Simple in-memory cache with TTL support.\"\"\"\n    def __init__(self, max_size: int = 1000, default_ttl: int = 3600):\n        \"\"\"\n        Initialize cache.\n        Args:\n            max_size: Maximum number of items in cache\n            default_ttl: Default time-to-live in seconds\n        \"\"\"",
+        "detail": "src.utils.cache_utils",
+        "documentation": {}
+    },
+    {
+        "label": "query_cache",
+        "kind": 5,
+        "importPath": "src.utils.cache_utils",
+        "description": "src.utils.cache_utils",
+        "peekOfCode": "query_cache = QueryCache()\nembedding_cache = EmbeddingCache()\ndef cached_query(ttl: int = 1800):\n    \"\"\"Decorator for caching query results.\"\"\"\n    def decorator(func):\n        @wraps(func)\n        def wrapper(*args, **kwargs):\n            # Extract query parameters for cache key\n            query = kwargs.get('query') or (args[1] if len(args) > 1 else None)\n            category = kwargs.get('category') or (args[2] if len(args) > 2 else None)",
+        "detail": "src.utils.cache_utils",
+        "documentation": {}
+    },
+    {
+        "label": "embedding_cache",
+        "kind": 5,
+        "importPath": "src.utils.cache_utils",
+        "description": "src.utils.cache_utils",
+        "peekOfCode": "embedding_cache = EmbeddingCache()\ndef cached_query(ttl: int = 1800):\n    \"\"\"Decorator for caching query results.\"\"\"\n    def decorator(func):\n        @wraps(func)\n        def wrapper(*args, **kwargs):\n            # Extract query parameters for cache key\n            query = kwargs.get('query') or (args[1] if len(args) > 1 else None)\n            category = kwargs.get('category') or (args[2] if len(args) > 2 else None)\n            k = kwargs.get('k', 5)",
+        "detail": "src.utils.cache_utils",
+        "documentation": {}
+    },
+    {
+        "label": "RAGSystemError",
+        "kind": 6,
+        "importPath": "src.utils.exceptions",
+        "description": "src.utils.exceptions",
+        "peekOfCode": "class RAGSystemError(Exception):\n    \"\"\"Base exception for RAG system errors.\"\"\"\n    pass\nclass DocumentProcessingError(RAGSystemError):\n    \"\"\"Raised when document processing fails.\"\"\"\n    pass\nclass VectorStoreError(RAGSystemError):\n    \"\"\"Raised when vector store operations fail.\"\"\"\n    pass\nclass CategoryError(RAGSystemError):",
+        "detail": "src.utils.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "DocumentProcessingError",
+        "kind": 6,
+        "importPath": "src.utils.exceptions",
+        "description": "src.utils.exceptions",
+        "peekOfCode": "class DocumentProcessingError(RAGSystemError):\n    \"\"\"Raised when document processing fails.\"\"\"\n    pass\nclass VectorStoreError(RAGSystemError):\n    \"\"\"Raised when vector store operations fail.\"\"\"\n    pass\nclass CategoryError(RAGSystemError):\n    \"\"\"Raised when category operations fail.\"\"\"\n    pass\nclass QueryError(RAGSystemError):",
+        "detail": "src.utils.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "VectorStoreError",
+        "kind": 6,
+        "importPath": "src.utils.exceptions",
+        "description": "src.utils.exceptions",
+        "peekOfCode": "class VectorStoreError(RAGSystemError):\n    \"\"\"Raised when vector store operations fail.\"\"\"\n    pass\nclass CategoryError(RAGSystemError):\n    \"\"\"Raised when category operations fail.\"\"\"\n    pass\nclass QueryError(RAGSystemError):\n    \"\"\"Raised when query processing fails.\"\"\"\n    pass\nclass ValidationError(RAGSystemError):",
+        "detail": "src.utils.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "CategoryError",
+        "kind": 6,
+        "importPath": "src.utils.exceptions",
+        "description": "src.utils.exceptions",
+        "peekOfCode": "class CategoryError(RAGSystemError):\n    \"\"\"Raised when category operations fail.\"\"\"\n    pass\nclass QueryError(RAGSystemError):\n    \"\"\"Raised when query processing fails.\"\"\"\n    pass\nclass ValidationError(RAGSystemError):\n    \"\"\"Raised when input validation fails.\"\"\"\n    pass\nclass ConfigurationError(RAGSystemError):",
+        "detail": "src.utils.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "QueryError",
+        "kind": 6,
+        "importPath": "src.utils.exceptions",
+        "description": "src.utils.exceptions",
+        "peekOfCode": "class QueryError(RAGSystemError):\n    \"\"\"Raised when query processing fails.\"\"\"\n    pass\nclass ValidationError(RAGSystemError):\n    \"\"\"Raised when input validation fails.\"\"\"\n    pass\nclass ConfigurationError(RAGSystemError):\n    \"\"\"Raised when configuration is invalid.\"\"\"\n    pass\nclass OpenAIServiceError(RAGSystemError):",
+        "detail": "src.utils.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "ValidationError",
+        "kind": 6,
+        "importPath": "src.utils.exceptions",
+        "description": "src.utils.exceptions",
+        "peekOfCode": "class ValidationError(RAGSystemError):\n    \"\"\"Raised when input validation fails.\"\"\"\n    pass\nclass ConfigurationError(RAGSystemError):\n    \"\"\"Raised when configuration is invalid.\"\"\"\n    pass\nclass OpenAIServiceError(RAGSystemError):\n    \"\"\"Raised when OpenAI API calls fail.\"\"\"\n    pass\nclass FileOperationError(RAGSystemError):",
+        "detail": "src.utils.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "ConfigurationError",
+        "kind": 6,
+        "importPath": "src.utils.exceptions",
+        "description": "src.utils.exceptions",
+        "peekOfCode": "class ConfigurationError(RAGSystemError):\n    \"\"\"Raised when configuration is invalid.\"\"\"\n    pass\nclass OpenAIServiceError(RAGSystemError):\n    \"\"\"Raised when OpenAI API calls fail.\"\"\"\n    pass\nclass FileOperationError(RAGSystemError):\n    \"\"\"Raised when file operations fail.\"\"\"\n    pass",
+        "detail": "src.utils.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "OpenAIServiceError",
+        "kind": 6,
+        "importPath": "src.utils.exceptions",
+        "description": "src.utils.exceptions",
+        "peekOfCode": "class OpenAIServiceError(RAGSystemError):\n    \"\"\"Raised when OpenAI API calls fail.\"\"\"\n    pass\nclass FileOperationError(RAGSystemError):\n    \"\"\"Raised when file operations fail.\"\"\"\n    pass",
+        "detail": "src.utils.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "FileOperationError",
+        "kind": 6,
+        "importPath": "src.utils.exceptions",
+        "description": "src.utils.exceptions",
+        "peekOfCode": "class FileOperationError(RAGSystemError):\n    \"\"\"Raised when file operations fail.\"\"\"\n    pass",
+        "detail": "src.utils.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "ensure_directory_exists",
+        "kind": 2,
+        "importPath": "src.utils.file_utils",
+        "description": "src.utils.file_utils",
+        "peekOfCode": "def ensure_directory_exists(path: str) -> None:\n    \"\"\"Create directory if it doesn't exist.\"\"\"\n    os.makedirs(path, exist_ok=True)\ndef safe_filename(filename: str) -> str:\n    \"\"\"Create a safe filename by removing/replacing dangerous characters.\"\"\"\n    # Remove path separators and other dangerous characters\n    dangerous_chars = ['/', '\\\\', ':', '*', '?', '\"', '<', '>', '|']\n    safe_name = filename\n    for char in dangerous_chars:\n        safe_name = safe_name.replace(char, '_')",
+        "detail": "src.utils.file_utils",
+        "documentation": {}
+    },
+    {
+        "label": "safe_filename",
+        "kind": 2,
+        "importPath": "src.utils.file_utils",
+        "description": "src.utils.file_utils",
+        "peekOfCode": "def safe_filename(filename: str) -> str:\n    \"\"\"Create a safe filename by removing/replacing dangerous characters.\"\"\"\n    # Remove path separators and other dangerous characters\n    dangerous_chars = ['/', '\\\\', ':', '*', '?', '\"', '<', '>', '|']\n    safe_name = filename\n    for char in dangerous_chars:\n        safe_name = safe_name.replace(char, '_')\n    return safe_name\ndef get_file_extension(filename: str) -> str:\n    \"\"\"Get file extension in lowercase.\"\"\"",
+        "detail": "src.utils.file_utils",
+        "documentation": {}
+    },
+    {
+        "label": "get_file_extension",
+        "kind": 2,
+        "importPath": "src.utils.file_utils",
+        "description": "src.utils.file_utils",
+        "peekOfCode": "def get_file_extension(filename: str) -> str:\n    \"\"\"Get file extension in lowercase.\"\"\"\n    return filename.split('.')[-1].lower() if '.' in filename else ''\ndef is_allowed_file(filename: str, allowed_extensions: set) -> bool:\n    \"\"\"Check if file has an allowed extension.\"\"\"\n    return get_file_extension(filename) in allowed_extensions\ndef get_file_size(file_path: str) -> int:\n    \"\"\"Get file size in bytes.\"\"\"\n    try:\n        return os.path.getsize(file_path)",
+        "detail": "src.utils.file_utils",
+        "documentation": {}
+    },
+    {
+        "label": "is_allowed_file",
+        "kind": 2,
+        "importPath": "src.utils.file_utils",
+        "description": "src.utils.file_utils",
+        "peekOfCode": "def is_allowed_file(filename: str, allowed_extensions: set) -> bool:\n    \"\"\"Check if file has an allowed extension.\"\"\"\n    return get_file_extension(filename) in allowed_extensions\ndef get_file_size(file_path: str) -> int:\n    \"\"\"Get file size in bytes.\"\"\"\n    try:\n        return os.path.getsize(file_path)\n    except OSError:\n        return 0\ndef list_files_in_directory(directory: str, extensions: Optional[List[str]] = None) -> List[str]:",
+        "detail": "src.utils.file_utils",
+        "documentation": {}
+    },
+    {
+        "label": "get_file_size",
+        "kind": 2,
+        "importPath": "src.utils.file_utils",
+        "description": "src.utils.file_utils",
+        "peekOfCode": "def get_file_size(file_path: str) -> int:\n    \"\"\"Get file size in bytes.\"\"\"\n    try:\n        return os.path.getsize(file_path)\n    except OSError:\n        return 0\ndef list_files_in_directory(directory: str, extensions: Optional[List[str]] = None) -> List[str]:\n    \"\"\"List files in directory, optionally filtered by extensions.\"\"\"\n    if not os.path.exists(directory):\n        return []",
+        "detail": "src.utils.file_utils",
+        "documentation": {}
+    },
+    {
+        "label": "list_files_in_directory",
+        "kind": 2,
+        "importPath": "src.utils.file_utils",
+        "description": "src.utils.file_utils",
+        "peekOfCode": "def list_files_in_directory(directory: str, extensions: Optional[List[str]] = None) -> List[str]:\n    \"\"\"List files in directory, optionally filtered by extensions.\"\"\"\n    if not os.path.exists(directory):\n        return []\n    files = []\n    for filename in os.listdir(directory):\n        file_path = os.path.join(directory, filename)\n        if os.path.isfile(file_path):\n            if extensions is None or get_file_extension(filename) in extensions:\n                files.append(filename)",
+        "detail": "src.utils.file_utils",
+        "documentation": {}
+    },
+    {
+        "label": "remove_file_safely",
+        "kind": 2,
+        "importPath": "src.utils.file_utils",
+        "description": "src.utils.file_utils",
+        "peekOfCode": "def remove_file_safely(file_path: str) -> bool:\n    \"\"\"Remove file safely, return True if successful.\"\"\"\n    try:\n        if os.path.exists(file_path):\n            os.remove(file_path)\n            return True\n        return False\n    except OSError:\n        return False\ndef move_file_safely(src: str, dst: str) -> bool:",
+        "detail": "src.utils.file_utils",
+        "documentation": {}
+    },
+    {
+        "label": "move_file_safely",
+        "kind": 2,
+        "importPath": "src.utils.file_utils",
+        "description": "src.utils.file_utils",
+        "peekOfCode": "def move_file_safely(src: str, dst: str) -> bool:\n    \"\"\"Move file safely, return True if successful.\"\"\"\n    try:\n        # Ensure destination directory exists\n        ensure_directory_exists(os.path.dirname(dst))\n        shutil.move(src, dst)\n        return True\n    except (OSError, shutil.Error):\n        return False\ndef copy_file_safely(src: str, dst: str) -> bool:",
+        "detail": "src.utils.file_utils",
+        "documentation": {}
+    },
+    {
+        "label": "copy_file_safely",
+        "kind": 2,
+        "importPath": "src.utils.file_utils",
+        "description": "src.utils.file_utils",
+        "peekOfCode": "def copy_file_safely(src: str, dst: str) -> bool:\n    \"\"\"Copy file safely, return True if successful.\"\"\"\n    try:\n        # Ensure destination directory exists\n        ensure_directory_exists(os.path.dirname(dst))\n        shutil.copy2(src, dst)\n        return True\n    except (OSError, shutil.Error):\n        return False\ndef cleanup_empty_directories(root_path: str) -> int:",
+        "detail": "src.utils.file_utils",
+        "documentation": {}
+    },
+    {
+        "label": "cleanup_empty_directories",
+        "kind": 2,
+        "importPath": "src.utils.file_utils",
+        "description": "src.utils.file_utils",
+        "peekOfCode": "def cleanup_empty_directories(root_path: str) -> int:\n    \"\"\"Remove empty directories recursively. Returns count of removed directories.\"\"\"\n    removed_count = 0\n    for dirpath, dirnames, filenames in os.walk(root_path, topdown=False):\n        # Skip the root directory\n        if dirpath == root_path:\n            continue\n        try:\n            # Try to remove if empty\n            if not dirnames and not filenames:",
+        "detail": "src.utils.file_utils",
+        "documentation": {}
+    },
+    {
+        "label": "setup_logging",
+        "kind": 2,
+        "importPath": "src.utils.logging_utils",
+        "description": "src.utils.logging_utils",
+        "peekOfCode": "def setup_logging(\n    log_level: str = None,\n    log_file: str = None,\n    max_bytes: int = 10 * 1024 * 1024,  # 10MB\n    backup_count: int = 5\n) -> logging.Logger:\n    \"\"\"\n    Set up logging configuration with both file and console handlers.\n    Args:\n        log_level: Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)",
+        "detail": "src.utils.logging_utils",
+        "documentation": {}
+    },
+    {
+        "label": "get_logger",
+        "kind": 2,
+        "importPath": "src.utils.logging_utils",
+        "description": "src.utils.logging_utils",
+        "peekOfCode": "def get_logger(name: str) -> logging.Logger:\n    \"\"\"Get a logger with the specified name.\"\"\"\n    return logging.getLogger(name)\ndef log_error(logger: logging.Logger, message: str, exception: Optional[Exception] = None):\n    \"\"\"Log an error message with optional exception details.\"\"\"\n    if exception:\n        logger.error(f\"{message}: {str(exception)}\", exc_info=True)\n    else:\n        logger.error(message)\ndef log_debug_if_enabled(logger: logging.Logger, message: str):",
+        "detail": "src.utils.logging_utils",
+        "documentation": {}
+    },
+    {
+        "label": "log_error",
+        "kind": 2,
+        "importPath": "src.utils.logging_utils",
+        "description": "src.utils.logging_utils",
+        "peekOfCode": "def log_error(logger: logging.Logger, message: str, exception: Optional[Exception] = None):\n    \"\"\"Log an error message with optional exception details.\"\"\"\n    if exception:\n        logger.error(f\"{message}: {str(exception)}\", exc_info=True)\n    else:\n        logger.error(message)\ndef log_debug_if_enabled(logger: logging.Logger, message: str):\n    \"\"\"Log debug message only if debug mode is enabled.\"\"\"\n    if settings.debug_mode:\n        logger.debug(message)",
+        "detail": "src.utils.logging_utils",
+        "documentation": {}
+    },
+    {
+        "label": "log_debug_if_enabled",
+        "kind": 2,
+        "importPath": "src.utils.logging_utils",
+        "description": "src.utils.logging_utils",
+        "peekOfCode": "def log_debug_if_enabled(logger: logging.Logger, message: str):\n    \"\"\"Log debug message only if debug mode is enabled.\"\"\"\n    if settings.debug_mode:\n        logger.debug(message)",
+        "detail": "src.utils.logging_utils",
+        "documentation": {}
+    },
+    {
+        "label": "validate_filename",
+        "kind": 2,
+        "importPath": "src.utils.validation",
+        "description": "src.utils.validation",
+        "peekOfCode": "def validate_filename(filename: str) -> bool:\n    \"\"\"Validate filename for security and compatibility.\"\"\"\n    if not filename or len(filename) > 255:\n        return False\n    # Check for dangerous patterns\n    dangerous_patterns = [\n        r'\\.\\./',  # Path traversal\n        r'^\\.',    # Hidden files\n        r'[<>:\"|?*]',  # Windows forbidden characters\n        r'[\\x00-\\x1f]',  # Control characters",
+        "detail": "src.utils.validation",
+        "documentation": {}
+    },
+    {
+        "label": "validate_category_name",
+        "kind": 2,
+        "importPath": "src.utils.validation",
+        "description": "src.utils.validation",
+        "peekOfCode": "def validate_category_name(name: str) -> Dict[str, Any]:\n    \"\"\"\n    Validate category name.\n    Returns:\n        Dict with 'valid' bool and 'message' string\n    \"\"\"\n    if not name or not name.strip():\n        return {\"valid\": False, \"message\": \"Category name cannot be empty\"}\n    name = name.strip()\n    if len(name) < 2:",
+        "detail": "src.utils.validation",
+        "documentation": {}
+    },
+    {
+        "label": "validate_query",
+        "kind": 2,
+        "importPath": "src.utils.validation",
+        "description": "src.utils.validation",
+        "peekOfCode": "def validate_query(query: str) -> Dict[str, Any]:\n    \"\"\"\n    Validate search query.\n    Returns:\n        Dict with 'valid' bool and 'message' string\n    \"\"\"\n    if not query or not query.strip():\n        return {\"valid\": False, \"message\": \"Query cannot be empty\"}\n    query = query.strip()\n    if len(query) < 3:",
+        "detail": "src.utils.validation",
+        "documentation": {}
+    },
+    {
+        "label": "validate_file_extension",
+        "kind": 2,
+        "importPath": "src.utils.validation",
+        "description": "src.utils.validation",
+        "peekOfCode": "def validate_file_extension(filename: str, allowed_extensions: set) -> bool:\n    \"\"\"Check if file has allowed extension.\"\"\"\n    if not filename or '.' not in filename:\n        return False\n    extension = filename.split('.')[-1].lower()\n    return extension in allowed_extensions\ndef sanitize_input(text: str, max_length: Optional[int] = None) -> str:\n    \"\"\"Sanitize user input by removing dangerous characters.\"\"\"\n    if not text:\n        return \"\"",
+        "detail": "src.utils.validation",
+        "documentation": {}
+    },
+    {
+        "label": "sanitize_input",
+        "kind": 2,
+        "importPath": "src.utils.validation",
+        "description": "src.utils.validation",
+        "peekOfCode": "def sanitize_input(text: str, max_length: Optional[int] = None) -> str:\n    \"\"\"Sanitize user input by removing dangerous characters.\"\"\"\n    if not text:\n        return \"\"\n    # Remove control characters and normalize whitespace\n    sanitized = re.sub(r'[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]', '', text)\n    sanitized = re.sub(r'\\s+', ' ', sanitized).strip()\n    if max_length:\n        sanitized = sanitized[:max_length]\n    return sanitized",
+        "detail": "src.utils.validation",
+        "documentation": {}
+    },
+    {
+        "label": "validate_uuid",
+        "kind": 2,
+        "importPath": "src.utils.validation",
+        "description": "src.utils.validation",
+        "peekOfCode": "def validate_uuid(uuid_string: str) -> bool:\n    \"\"\"Validate UUID format.\"\"\"\n    uuid_pattern = re.compile(\n        r'^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',\n        re.IGNORECASE\n    )\n    return bool(uuid_pattern.match(uuid_string))\ndef validate_json_structure(data: Any, required_fields: List[str]) -> Dict[str, Any]:\n    \"\"\"\n    Validate JSON data structure.",
+        "detail": "src.utils.validation",
+        "documentation": {}
+    },
+    {
+        "label": "validate_json_structure",
+        "kind": 2,
+        "importPath": "src.utils.validation",
+        "description": "src.utils.validation",
+        "peekOfCode": "def validate_json_structure(data: Any, required_fields: List[str]) -> Dict[str, Any]:\n    \"\"\"\n    Validate JSON data structure.\n    Args:\n        data: Data to validate\n        required_fields: List of required field names\n    Returns:\n        Dict with 'valid' bool and 'message' string\n    \"\"\"\n    if not isinstance(data, dict):",
+        "detail": "src.utils.validation",
+        "documentation": {}
+    },
+    {
+        "label": "RAGSystem",
+        "kind": 6,
+        "importPath": "src.rag_system",
+        "description": "src.rag_system",
+        "peekOfCode": "class RAGSystem:\n    \"\"\"\n    Main RAG System coordinator that orchestrates all services.\n    This refactored version delegates specific responsibilities to specialized services:\n    - OpenAIService: Handle OpenAI API interactions\n    - DocumentProcessor: Process and chunk documents  \n    - VectorStoreManager: Manage FAISS vector stores\n    - CategoryManager: Handle category CRUD operations\n    - DocumentManager: Handle document metadata management\n    \"\"\"",
+        "detail": "src.rag_system",
+        "documentation": {}
+    },
+    {
+        "label": "recover_rag_system",
+        "kind": 2,
+        "importPath": "src.rag_system",
+        "description": "src.rag_system",
+        "peekOfCode": "def recover_rag_system() -> RAGSystem:\n    \"\"\"Helper function to recover a corrupted RAG system.\"\"\"\n    try:\n        logger.info(\"=== RAG SYSTEM RECOVERY ===\")\n        rag = RAGSystem()\n        # Get system status\n        status = rag.get_system_status()\n        logger.info(f\"System Status: {len(status.categories)} categories, {status.total_documents} documents\")\n        # Validate integrity\n        integrity = rag.validate_system_integrity()",
+        "detail": "src.rag_system",
+        "documentation": {}
+    },
+    {
+        "label": "logger",
+        "kind": 5,
+        "importPath": "src.rag_system",
+        "description": "src.rag_system",
+        "peekOfCode": "logger = get_logger(__name__)\nclass RAGSystem:\n    \"\"\"\n    Main RAG System coordinator that orchestrates all services.\n    This refactored version delegates specific responsibilities to specialized services:\n    - OpenAIService: Handle OpenAI API interactions\n    - DocumentProcessor: Process and chunk documents  \n    - VectorStoreManager: Manage FAISS vector stores\n    - CategoryManager: Handle category CRUD operations\n    - DocumentManager: Handle document metadata management",
+        "detail": "src.rag_system",
+        "documentation": {}
+    },
+    {
+        "label": "SessionTracker",
+        "kind": 6,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "class SessionTracker:\n    def __init__(self):\n        self.sessions_file = os.path.join(SESSIONS_FOLDER, 'sessions.json')\n        self.sessions = self.load_sessions()\n    def load_sessions(self):\n        if os.path.exists(self.sessions_file):\n            try:\n                with open(self.sessions_file, 'r') as f:\n                    return json.load(f)\n            except Exception as e:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "SystemMetrics",
+        "kind": 6,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "class SystemMetrics:\n    @staticmethod\n    def get_performance_metrics():\n        try:\n            cpu_percent = psutil.cpu_percent(interval=1)\n            memory = psutil.virtual_memory()\n            disk = psutil.disk_usage('/')\n            # Calculate uptime\n            boot_time = psutil.boot_time()\n            uptime_seconds = time.time() - boot_time",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "LogManager",
+        "kind": 6,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "class LogManager:\n    @staticmethod\n    def get_logs(level=None, date_filter=None, limit=100):\n        logs = []\n        log_file = os.path.join(LOGS_FOLDER, 'app.log')\n        try:\n            if os.path.exists(log_file):\n                with open(log_file, 'r') as f:\n                    lines = f.readlines()\n                    lines.reverse()  # Show newest first",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "process_transcript",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def process_transcript(self, transcript_text: str, original_filename: str, category: str, doc_id: str = None, video_file_path: str = None) -> bool:\n    \"\"\"Process video transcript and store in vector database with video file reference\"\"\"\n    try:\n        print(f\"=== PROCESSING VIDEO TRANSCRIPT ===\")\n        print(f\"Original filename: {original_filename}\")\n        print(f\"Category: {category}\")\n        print(f\"Video file path: {video_file_path}\")\n        print(f\"Transcript length: {len(transcript_text)} characters\")\n        if not transcript_text or len(transcript_text.strip()) < 10:\n            print(\"Transcript too short or empty\")",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_video_url",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_video_url():\n    \"\"\"Get video URL or path for a given filename\"\"\"\n    try:\n        data = request.get_json()\n        filename = data.get('filename')\n        category = data.get('category')\n        if not filename or not category:\n            return jsonify({\n                'success': False,\n                'message': 'Filename and category are required'",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "serve_video",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def serve_video(filename):\n    \"\"\"Serve video files securely with better error handling\"\"\"\n    try:\n        filename = secure_filename(filename)\n        logger.info(f\"Attempting to serve video: {filename}\")\n        # Try multiple locations\n        possible_paths = [\n            os.path.join(app.config['UPLOAD_FOLDER'], 'videos', filename),\n            os.path.join(app.config['UPLOAD_FOLDER'], filename)\n        ]",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "check_video_file",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def check_video_file(filename):\n    \"\"\"Debug endpoint to check if video file exists\"\"\"\n    try:\n        # Decode the filename\n        filename = secure_filename(filename)\n        # Check multiple possible locations\n        locations = [\n            os.path.join(app.config['UPLOAD_FOLDER'], 'videos', filename),\n            os.path.join(app.config['UPLOAD_FOLDER'], filename),\n        ]",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "list_videos",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def list_videos(category):\n    \"\"\"List all videos in a category\"\"\"\n    try:\n        videos = []\n        for doc_id, doc_data in rag_system.documents.items():\n            if (doc_data.get('category') == category and \n                doc_data.get('file_type') == 'video_transcript'):\n                video_info = {\n                    'id': doc_id,\n                    'filename': doc_data.get('filename'),",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_video_info",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_video_info(doc_id):\n    \"\"\"Get detailed information about a specific video\"\"\"\n    try:\n        if doc_id not in rag_system.documents:\n            return jsonify({\n                'success': False,\n                'message': 'Video not found'\n            })\n        doc_data = rag_system.documents[doc_id]\n        if doc_data.get('file_type') != 'video_transcript':",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "chat_api",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def chat_api():\n    start_time = time.time()\n    session_id = session_tracker.get_session_id()\n    try:\n        data = request.get_json()\n        query = data.get('query', '').strip()\n        category = data.get('category', '').strip()\n        if not query:\n            return jsonify({'success': False, 'message': 'Query is required'})\n        if not category:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "chat_api_stream",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def chat_api_stream():\n    \"\"\"Streaming chat API endpoint using Server-Sent Events\"\"\"\n    from flask import Response\n    import json\n    try:\n        # Extract data from request context before creating generator\n        start_time = time.time()\n        session_id = session_tracker.get_session_id()\n        # Handle both GET and POST requests\n        if request.method == 'GET':",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_sessions",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_sessions():\n    \"\"\"Get session statistics and recent chat information\"\"\"\n    try:\n        # Load sessions data\n        sessions_file = os.path.join(SESSIONS_FOLDER, 'sessions.json')\n        if not os.path.exists(sessions_file):\n            return jsonify({\n                'success': True,\n                'active_chats': 0,\n                'recent_chats': []",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "process_video_to_transcript",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def process_video_to_transcript(file_path, original_filename, category, doc_id):\n    \"\"\"Convert video to MP3 and transcribe using OpenAI Whisper - Keep original video\"\"\"\n    try:\n        processing_status[doc_id] = {\n            'status': 'converting',\n            'message': 'Converting video to audio...',\n            'progress': 25\n        }\n        # Create a permanent video directory\n        video_storage_dir = os.path.join(app.config['UPLOAD_FOLDER'], 'videos')",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "video_processor_worker",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def video_processor_worker():\n    \"\"\"Background worker to process videos\"\"\"\n    while True:\n        try:\n            task = video_processing_queue.get()\n            if task is None:\n                break\n            file_path, original_filename, category, doc_id = task\n            process_video_to_transcript(file_path, original_filename, category, doc_id)\n        except Exception as e:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "allowed_file",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def allowed_file(filename):\n    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS\ndef is_video_file(filename):\n    video_extensions = {'mp4', 'avi', 'mov', 'wmv', 'mkv'}\n    return '.' in filename and filename.rsplit('.', 1)[1].lower() in video_extensions\n# Enhanced logging setup\ndef setup_logging():\n    if not os.path.exists(LOGS_FOLDER):\n        os.makedirs(LOGS_FOLDER)\n    # Create formatters",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "is_video_file",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def is_video_file(filename):\n    video_extensions = {'mp4', 'avi', 'mov', 'wmv', 'mkv'}\n    return '.' in filename and filename.rsplit('.', 1)[1].lower() in video_extensions\n# Enhanced logging setup\ndef setup_logging():\n    if not os.path.exists(LOGS_FOLDER):\n        os.makedirs(LOGS_FOLDER)\n    # Create formatters\n    file_formatter = logging.Formatter(\n        '%(asctime)s - %(name)s - %(levelname)s - %(message)s'",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "setup_logging",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def setup_logging():\n    if not os.path.exists(LOGS_FOLDER):\n        os.makedirs(LOGS_FOLDER)\n    # Create formatters\n    file_formatter = logging.Formatter(\n        '%(asctime)s - %(name)s - %(levelname)s - %(message)s'\n    )\n    # File handler with rotation\n    file_handler = RotatingFileHandler(\n        os.path.join(LOGS_FOLDER, 'app.log'),",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "initialize_rag_system",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def initialize_rag_system():\n    \"\"\"Initialize RAG system with proper error handling and recovery.\"\"\"\n    try:\n        logger.info(\"Initializing RAG System for Flask application...\")\n        # First, try to recover the system\n        from rag_system import recover_rag_system\n        rag = recover_rag_system()\n        # Validate system\n        status = rag.get_system_status()\n        logger.info(f\"RAG System initialized: {status.total_documents} documents, {len(status.categories)} categories\")",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "allowed_file",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def allowed_file(filename):\n    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS\ndef login_required(f):\n    def decorated_function(*args, **kwargs):\n        if 'logged_in' not in session:\n            return redirect(url_for('admin_login'))\n        return f(*args, **kwargs)\n    decorated_function.__name__ = f.__name__\n    return decorated_function\ndef dev_login_required(f):",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "login_required",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def login_required(f):\n    def decorated_function(*args, **kwargs):\n        if 'logged_in' not in session:\n            return redirect(url_for('admin_login'))\n        return f(*args, **kwargs)\n    decorated_function.__name__ = f.__name__\n    return decorated_function\ndef dev_login_required(f):\n    def decorated_function(*args, **kwargs):\n        if 'dev_logged_in' not in session:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "dev_login_required",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def dev_login_required(f):\n    def decorated_function(*args, **kwargs):\n        if 'dev_logged_in' not in session:\n            return redirect(url_for('devadmin_login'))\n        return f(*args, **kwargs)\n    decorated_function.__name__ = f.__name__\n    return decorated_function\n# Main routes\n@app.route('/')\ndef index():",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "index",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def index():\n    return render_template(f'{UI_THEME}/index.html')\n@app.route('/chat')\ndef chat_page():\n    return render_template(f'{UI_THEME}/chat.html')\n# Admin routes\n@app.route('/admin/login', methods=['GET', 'POST'])\ndef admin_login():\n    if request.method == 'POST':\n        username = request.form['username']",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "chat_page",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def chat_page():\n    return render_template(f'{UI_THEME}/chat.html')\n# Admin routes\n@app.route('/admin/login', methods=['GET', 'POST'])\ndef admin_login():\n    if request.method == 'POST':\n        username = request.form['username']\n        password = request.form['password']\n        if username == ADMIN_USERNAME and check_password_hash(ADMIN_PASSWORD, password):\n            session['logged_in'] = True",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "admin_login",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def admin_login():\n    if request.method == 'POST':\n        username = request.form['username']\n        password = request.form['password']\n        if username == ADMIN_USERNAME and check_password_hash(ADMIN_PASSWORD, password):\n            session['logged_in'] = True\n            logger.info(f\"Admin login successful from {request.remote_addr}\")\n            return redirect(url_for('admin_dashboard'))\n        else:\n            logger.warning(f\"Failed admin login attempt from {request.remote_addr}\")",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "admin_logout",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def admin_logout():\n    session.pop('logged_in', None)\n    logger.info(\"Admin logout\")\n    return redirect(url_for('admin_login'))\n@app.route('/admin')\n@login_required\ndef admin_dashboard():\n    categories = rag_system.get_categories()\n    documents = rag_system.get_all_documents()\n    return render_template(f'{UI_THEME}/admin.html', ",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "admin_dashboard",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def admin_dashboard():\n    categories = rag_system.get_categories()\n    documents = rag_system.get_all_documents()\n    return render_template(f'{UI_THEME}/admin.html', \n                         categories=categories, \n                         documents=documents,\n                         logged_in=True)\n# Developer Admin routes\n@app.route('/devadmin/login', methods=['GET', 'POST'])\ndef devadmin_login():",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "devadmin_login",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def devadmin_login():\n    if request.method == 'POST':\n        username = request.form['username']\n        password = request.form['password']\n        if username == DEV_USERNAME and check_password_hash(DEV_PASSWORD, password):\n            session['dev_logged_in'] = True\n            logger.info(f\"Developer admin login successful from {request.remote_addr}\")\n            return redirect(url_for('devadmin_dashboard'))\n        else:\n            logger.warning(f\"Failed developer admin login attempt from {request.remote_addr}\")",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "devadmin_logout",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def devadmin_logout():\n    session.pop('dev_logged_in', None)\n    logger.info(\"Developer admin logout\")\n    return redirect(url_for('devadmin_login'))\n@app.route('/devadmin')\n@dev_login_required\ndef devadmin_dashboard():\n    # Get system statistics\n    sessions = session_tracker.get_all_sessions()\n    performance = system_metrics.get_performance_metrics()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "devadmin_dashboard",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def devadmin_dashboard():\n    # Get system statistics\n    sessions = session_tracker.get_all_sessions()\n    performance = system_metrics.get_performance_metrics()\n    system_info = system_metrics.get_system_info()\n    logs = log_manager.get_logs(limit=50)\n    # Calculate statistics\n    total_sessions = len(sessions)\n    total_messages = sum(len(s.get('messages', [])) for s in sessions)\n    error_count = len([log for log in logs if log.get('level') == 'ERROR'])",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "devadmin_session_detail",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def devadmin_session_detail(session_id):\n    session_detail = session_tracker.get_session(session_id)\n    if not session_detail:\n        return redirect(url_for('devadmin_dashboard'))\n    categories = rag_system.get_categories()\n    documents = rag_system.get_all_documents()\n    return render_template(f'{UI_THEME}/devadmin.html',\n                         dev_logged_in=True,\n                         session_detail=session_detail,\n                         categories=categories,",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "devadmin_api_logs",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def devadmin_api_logs():\n    level = request.args.get('level')\n    date_filter = request.args.get('date')\n    logs = log_manager.get_logs(level=level, date_filter=date_filter)\n    return jsonify({'logs': logs})\n@app.route('/devadmin/api/clear-logs', methods=['POST'])\n@dev_login_required\ndef devadmin_api_clear_logs():\n    success = log_manager.clear_logs()\n    return jsonify({'success': success, 'message': 'Logs cleared successfully' if success else 'Failed to clear logs'})",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "devadmin_api_clear_logs",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def devadmin_api_clear_logs():\n    success = log_manager.clear_logs()\n    return jsonify({'success': success, 'message': 'Logs cleared successfully' if success else 'Failed to clear logs'})\n@app.route('/devadmin/api/test-query', methods=['POST'])\n@dev_login_required\ndef devadmin_api_test_query():\n    try:\n        data = request.get_json()\n        category = data.get('category')\n        query = data.get('query')",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "devadmin_api_test_query",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def devadmin_api_test_query():\n    try:\n        data = request.get_json()\n        category = data.get('category')\n        query = data.get('query')\n        start_time = time.time()\n        response = rag_system.query(query, category)\n        processing_time = round((time.time() - start_time) * 1000)\n        return jsonify({\n            'success': True,",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "devadmin_api_reload_vectors",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def devadmin_api_reload_vectors():\n    try:\n        rag_system._load_existing_indexes()\n        logger.info(\"Vector stores reloaded successfully\")\n        return jsonify({'success': True, 'message': 'Vector stores reloaded successfully'})\n    except Exception as e:\n        logger.error(f\"Error reloading vectors: {e}\")\n        return jsonify({'success': False, 'message': f'Error reloading vectors: {str(e)}'})\n@app.route('/devadmin/api/clear-cache', methods=['POST'])\n@dev_login_required",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "devadmin_api_clear_cache",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def devadmin_api_clear_cache():\n    try:\n        # Clear any application cache here\n        logger.info(\"Cache cleared successfully\")\n        return jsonify({'success': True, 'message': 'Cache cleared successfully'})\n    except Exception as e:\n        logger.error(f\"Error clearing cache: {e}\")\n        return jsonify({'success': False, 'message': f'Error clearing cache: {str(e)}'})\n@app.route('/devadmin/api/export-logs')\n@dev_login_required",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "devadmin_api_export_logs",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def devadmin_api_export_logs():\n    try:\n        log_file = os.path.join(LOGS_FOLDER, 'app.log')\n        if os.path.exists(log_file):\n            return send_file(log_file, as_attachment=True, download_name=f'system_logs_{datetime.now().strftime(\"%Y%m%d_%H%M%S\")}.log')\n        else:\n            return jsonify({'error': 'Log file not found'}), 404\n    except Exception as e:\n        logger.error(f\"Error exporting logs: {e}\")\n        return jsonify({'error': str(e)}), 500",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "devadmin_api_reset_system",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def devadmin_api_reset_system():\n    try:\n        # Reset sessions\n        session_tracker.sessions = {}\n        session_tracker.save_sessions()\n        # Clear logs\n        log_manager.clear_logs()\n        logger.info(\"System reset completed\")\n        return jsonify({'success': True, 'message': 'System reset completed'})\n    except Exception as e:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "devadmin_api_performance",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def devadmin_api_performance():\n    performance = system_metrics.get_performance_metrics()\n    return jsonify(performance)\n# API routes\n@app.route('/api/system/status')\ndef get_system_status():\n    \"\"\"Get RAG system status for debugging\"\"\"\n    try:\n        status = rag_system.get_system_status()\n        # Get additional debugging info",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_system_status",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_system_status():\n    \"\"\"Get RAG system status for debugging\"\"\"\n    try:\n        status = rag_system.get_system_status()\n        # Get additional debugging info\n        debug_info = {\n            'total_documents': status.total_documents,\n            'categories': status.categories,\n            'vector_stores_loaded': status.vector_stores_loaded,\n            'documents_by_category': {}",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_categories",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_categories():\n    categories = rag_system.get_categories()\n    return jsonify(categories)\n@app.route('/api/categories/detailed')\ndef get_categories_detailed():\n    \"\"\"Get categories with full details including UUIDs and metadata\"\"\"\n    try:\n        categories = rag_system.get_categories_with_details()\n        return jsonify({'success': True, 'categories': categories})\n    except Exception as e:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_categories_detailed",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_categories_detailed():\n    \"\"\"Get categories with full details including UUIDs and metadata\"\"\"\n    try:\n        categories = rag_system.get_categories_with_details()\n        return jsonify({'success': True, 'categories': categories})\n    except Exception as e:\n        logger.error(f\"Error getting detailed categories: {str(e)}\")\n        return jsonify({'success': False, 'message': 'Failed to get categories'})\n@app.route('/api/create_category', methods=['POST'])\n@login_required",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "create_category",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def create_category():\n    try:\n        data = request.get_json()\n        category_name = data.get('name', '').strip()\n        description = data.get('description', '').strip()\n        if not category_name:\n            return jsonify({'success': False, 'message': 'Category name is required'})\n        result = rag_system.create_category(category_name, description)\n        if result['success']:\n            logger.info(f\"Category created: {category_name}\")",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "upload_file",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def upload_file():\n    try:\n        if 'file' not in request.files:\n            return jsonify({'success': False, 'message': 'No file selected'})\n        file = request.files['file']\n        category = request.form.get('category', '').strip()\n        if file.filename == '':\n            return jsonify({'success': False, 'message': 'No file selected'})\n        if not category:\n            return jsonify({'success': False, 'message': 'Category is required'})",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_processing_status",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_processing_status(doc_id):\n    \"\"\"Get processing status for a specific document\"\"\"\n    status = processing_status.get(doc_id, {\n        'status': 'not_found',\n        'message': 'Processing status not found',\n        'progress': 0\n    })\n    return jsonify(status)\n@app.route('/api/all_processing_status')\n@login_required",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_all_processing_status",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_all_processing_status():\n    \"\"\"Get all current processing statuses\"\"\"\n    return jsonify(processing_status)\n@app.route('/api/upload_multiple', methods=['POST'])\n@login_required\ndef upload_multiple_files():\n    \"\"\"Handle multiple file uploads\"\"\"\n    try:\n        files = request.files.getlist('files')\n        category = request.form.get('category', '').strip()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "upload_multiple_files",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def upload_multiple_files():\n    \"\"\"Handle multiple file uploads\"\"\"\n    try:\n        files = request.files.getlist('files')\n        category = request.form.get('category', '').strip()\n        if not files or len(files) == 0:\n            return jsonify({'success': False, 'message': 'No files selected'})\n        if not category:\n            return jsonify({'success': False, 'message': 'Category is required'})\n        results = []",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "delete_document",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def delete_document():\n    try:\n        data = request.get_json()\n        doc_id = data.get('doc_id')\n        if not doc_id:\n            return jsonify({'success': False, 'message': 'Document ID is required'})\n        success = rag_system.delete_document(doc_id)\n        if success:\n            logger.info(f\"Document deleted: {doc_id}\")\n            return jsonify({'success': True, 'message': 'Document deleted successfully'})",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "delete_category",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def delete_category():\n    try:\n        data = request.get_json()\n        category_name = data.get('category')\n        if not category_name:\n            return jsonify({'success': False, 'message': 'Category name is required'})\n        result = rag_system.delete_category(category_name)\n        if result['success']:\n            logger.info(f\"Category deleted: {category_name}\")\n        return jsonify(result)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "rename_category",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def rename_category():\n    try:\n        data = request.get_json()\n        old_name = data.get('old_name')\n        new_name = data.get('new_name')\n        if not old_name or not new_name:\n            return jsonify({'success': False, 'message': 'Both old name and new name are required'})\n        if old_name.strip() == new_name.strip():\n            return jsonify({'success': False, 'message': 'New name must be different from old name'})\n        result = rag_system.rename_category(old_name.strip(), new_name.strip())",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "rebuild_vectors",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def rebuild_vectors():\n    try:\n        data = request.get_json()\n        category = data.get('category')\n        if category:\n            success = rag_system.rebuild_vector_store(category)\n            message = f\"Vector store rebuilt for {category}\" if success else f\"Failed to rebuild {category}\"\n        else:\n            # Rebuild all categories\n            rebuilt = []",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "not_found_error",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def not_found_error(error):\n    logger.warning(f\"404 error: {request.url}\")\n    return jsonify({'error': 'Not found'}), 404\n@app.errorhandler(500)\ndef internal_error(error):\n    logger.error(f\"500 error: {error}\")\n    return jsonify({'error': 'Internal server error'}), 500\nif __name__ == '__main__':\n    logger.info(\"Starting RAG System with Developer Admin Panel\")\n    app.run(debug=True, host='0.0.0.0', port=5000)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "internal_error",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def internal_error(error):\n    logger.error(f\"500 error: {error}\")\n    return jsonify({'error': 'Internal server error'}), 500\nif __name__ == '__main__':\n    logger.info(\"Starting RAG System with Developer Admin Panel\")\n    app.run(debug=True, host='0.0.0.0', port=5000)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "app = Flask(__name__)\napp.secret_key = 'your-secret-key-change-this-in-production'\n# Configuration\nUPLOAD_FOLDER = 'uploads'\nLOGS_FOLDER = 'logs'\nSESSIONS_FOLDER = 'sessions'\nALLOWED_EXTENSIONS = {'pdf', 'docx', 'xlsx', 'csv', 'mp4', 'avi', 'mov', 'wmv', 'mkv'}\n# Admin credentials\nADMIN_USERNAME = 'admin'\nADMIN_PASSWORD = generate_password_hash('admin10@')",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "app.secret_key",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "app.secret_key = 'your-secret-key-change-this-in-production'\n# Configuration\nUPLOAD_FOLDER = 'uploads'\nLOGS_FOLDER = 'logs'\nSESSIONS_FOLDER = 'sessions'\nALLOWED_EXTENSIONS = {'pdf', 'docx', 'xlsx', 'csv', 'mp4', 'avi', 'mov', 'wmv', 'mkv'}\n# Admin credentials\nADMIN_USERNAME = 'admin'\nADMIN_PASSWORD = generate_password_hash('admin10@')\n# Developer admin credentials",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "UPLOAD_FOLDER",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "UPLOAD_FOLDER = 'uploads'\nLOGS_FOLDER = 'logs'\nSESSIONS_FOLDER = 'sessions'\nALLOWED_EXTENSIONS = {'pdf', 'docx', 'xlsx', 'csv', 'mp4', 'avi', 'mov', 'wmv', 'mkv'}\n# Admin credentials\nADMIN_USERNAME = 'admin'\nADMIN_PASSWORD = generate_password_hash('admin10@')\n# Developer admin credentials\nDEV_USERNAME = 'dev'\nDEV_PASSWORD = generate_password_hash('dev10@123123')",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "LOGS_FOLDER",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "LOGS_FOLDER = 'logs'\nSESSIONS_FOLDER = 'sessions'\nALLOWED_EXTENSIONS = {'pdf', 'docx', 'xlsx', 'csv', 'mp4', 'avi', 'mov', 'wmv', 'mkv'}\n# Admin credentials\nADMIN_USERNAME = 'admin'\nADMIN_PASSWORD = generate_password_hash('admin10@')\n# Developer admin credentials\nDEV_USERNAME = 'dev'\nDEV_PASSWORD = generate_password_hash('dev10@123123')\nUI_THEME = \"new\"",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "SESSIONS_FOLDER",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "SESSIONS_FOLDER = 'sessions'\nALLOWED_EXTENSIONS = {'pdf', 'docx', 'xlsx', 'csv', 'mp4', 'avi', 'mov', 'wmv', 'mkv'}\n# Admin credentials\nADMIN_USERNAME = 'admin'\nADMIN_PASSWORD = generate_password_hash('admin10@')\n# Developer admin credentials\nDEV_USERNAME = 'dev'\nDEV_PASSWORD = generate_password_hash('dev10@123123')\nUI_THEME = \"new\"\napp.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "ALLOWED_EXTENSIONS",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "ALLOWED_EXTENSIONS = {'pdf', 'docx', 'xlsx', 'csv', 'mp4', 'avi', 'mov', 'wmv', 'mkv'}\n# Admin credentials\nADMIN_USERNAME = 'admin'\nADMIN_PASSWORD = generate_password_hash('admin10@')\n# Developer admin credentials\nDEV_USERNAME = 'dev'\nDEV_PASSWORD = generate_password_hash('dev10@123123')\nUI_THEME = \"new\"\napp.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER\napp.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024  # 50MB max file size",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "ADMIN_USERNAME",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "ADMIN_USERNAME = 'admin'\nADMIN_PASSWORD = generate_password_hash('admin10@')\n# Developer admin credentials\nDEV_USERNAME = 'dev'\nDEV_PASSWORD = generate_password_hash('dev10@123123')\nUI_THEME = \"new\"\napp.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER\napp.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024  # 50MB max file size\n# Ensure directories exist\nfor folder in [UPLOAD_FOLDER, LOGS_FOLDER, SESSIONS_FOLDER]:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "ADMIN_PASSWORD",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "ADMIN_PASSWORD = generate_password_hash('admin10@')\n# Developer admin credentials\nDEV_USERNAME = 'dev'\nDEV_PASSWORD = generate_password_hash('dev10@123123')\nUI_THEME = \"new\"\napp.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER\napp.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024  # 50MB max file size\n# Ensure directories exist\nfor folder in [UPLOAD_FOLDER, LOGS_FOLDER, SESSIONS_FOLDER]:\n    os.makedirs(folder, exist_ok=True)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "DEV_USERNAME",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "DEV_USERNAME = 'dev'\nDEV_PASSWORD = generate_password_hash('dev10@123123')\nUI_THEME = \"new\"\napp.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER\napp.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024  # 50MB max file size\n# Ensure directories exist\nfor folder in [UPLOAD_FOLDER, LOGS_FOLDER, SESSIONS_FOLDER]:\n    os.makedirs(folder, exist_ok=True)\n# Add these endpoints to your app.py\nimport os",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "DEV_PASSWORD",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "DEV_PASSWORD = generate_password_hash('dev10@123123')\nUI_THEME = \"new\"\napp.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER\napp.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024  # 50MB max file size\n# Ensure directories exist\nfor folder in [UPLOAD_FOLDER, LOGS_FOLDER, SESSIONS_FOLDER]:\n    os.makedirs(folder, exist_ok=True)\n# Add these endpoints to your app.py\nimport os\nfrom flask import send_file, abort",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "UI_THEME",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "UI_THEME = \"new\"\napp.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER\napp.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024  # 50MB max file size\n# Ensure directories exist\nfor folder in [UPLOAD_FOLDER, LOGS_FOLDER, SESSIONS_FOLDER]:\n    os.makedirs(folder, exist_ok=True)\n# Add these endpoints to your app.py\nimport os\nfrom flask import send_file, abort\nfrom werkzeug.utils import secure_filename",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "app.config['UPLOAD_FOLDER']",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER\napp.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024  # 50MB max file size\n# Ensure directories exist\nfor folder in [UPLOAD_FOLDER, LOGS_FOLDER, SESSIONS_FOLDER]:\n    os.makedirs(folder, exist_ok=True)\n# Add these endpoints to your app.py\nimport os\nfrom flask import send_file, abort\nfrom werkzeug.utils import secure_filename\n# Video handling endpoints",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "app.config['MAX_CONTENT_LENGTH']",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024  # 50MB max file size\n# Ensure directories exist\nfor folder in [UPLOAD_FOLDER, LOGS_FOLDER, SESSIONS_FOLDER]:\n    os.makedirs(folder, exist_ok=True)\n# Add these endpoints to your app.py\nimport os\nfrom flask import send_file, abort\nfrom werkzeug.utils import secure_filename\n# Video handling endpoints\ndef process_transcript(self, transcript_text: str, original_filename: str, category: str, doc_id: str = None, video_file_path: str = None) -> bool:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "PROCESSING_FOLDER",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "PROCESSING_FOLDER = 'processing'\nos.makedirs(PROCESSING_FOLDER, exist_ok=True)\n# Add video processing queue\nvideo_processing_queue = queue.Queue()\nprocessing_status = {}  # Track processing status\n# Video processing function\ndef process_video_to_transcript(file_path, original_filename, category, doc_id):\n    \"\"\"Convert video to MP3 and transcribe using OpenAI Whisper - Keep original video\"\"\"\n    try:\n        processing_status[doc_id] = {",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "video_processing_queue",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "video_processing_queue = queue.Queue()\nprocessing_status = {}  # Track processing status\n# Video processing function\ndef process_video_to_transcript(file_path, original_filename, category, doc_id):\n    \"\"\"Convert video to MP3 and transcribe using OpenAI Whisper - Keep original video\"\"\"\n    try:\n        processing_status[doc_id] = {\n            'status': 'converting',\n            'message': 'Converting video to audio...',\n            'progress': 25",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "processing_status",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "processing_status = {}  # Track processing status\n# Video processing function\ndef process_video_to_transcript(file_path, original_filename, category, doc_id):\n    \"\"\"Convert video to MP3 and transcribe using OpenAI Whisper - Keep original video\"\"\"\n    try:\n        processing_status[doc_id] = {\n            'status': 'converting',\n            'message': 'Converting video to audio...',\n            'progress': 25\n        }",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "video_worker_thread",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "video_worker_thread = threading.Thread(target=video_processor_worker, daemon=True)\nvideo_worker_thread.start()\n# Update allowed_file function\ndef allowed_file(filename):\n    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS\ndef is_video_file(filename):\n    video_extensions = {'mp4', 'avi', 'mov', 'wmv', 'mkv'}\n    return '.' in filename and filename.rsplit('.', 1)[1].lower() in video_extensions\n# Enhanced logging setup\ndef setup_logging():",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "logger",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "logger = setup_logging()\n# Initialize RAG System with error handling and recovery\ndef initialize_rag_system():\n    \"\"\"Initialize RAG system with proper error handling and recovery.\"\"\"\n    try:\n        logger.info(\"Initializing RAG System for Flask application...\")\n        # First, try to recover the system\n        from rag_system import recover_rag_system\n        rag = recover_rag_system()\n        # Validate system",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "rag_system",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "rag_system = initialize_rag_system()\n# Session tracking\nclass SessionTracker:\n    def __init__(self):\n        self.sessions_file = os.path.join(SESSIONS_FOLDER, 'sessions.json')\n        self.sessions = self.load_sessions()\n    def load_sessions(self):\n        if os.path.exists(self.sessions_file):\n            try:\n                with open(self.sessions_file, 'r') as f:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "session_tracker",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "session_tracker = SessionTracker()\n# System metrics\nclass SystemMetrics:\n    @staticmethod\n    def get_performance_metrics():\n        try:\n            cpu_percent = psutil.cpu_percent(interval=1)\n            memory = psutil.virtual_memory()\n            disk = psutil.disk_usage('/')\n            # Calculate uptime",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "system_metrics",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "system_metrics = SystemMetrics()\n# Log management\nclass LogManager:\n    @staticmethod\n    def get_logs(level=None, date_filter=None, limit=100):\n        logs = []\n        log_file = os.path.join(LOGS_FOLDER, 'app.log')\n        try:\n            if os.path.exists(log_file):\n                with open(log_file, 'r') as f:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "log_manager",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "log_manager = LogManager()\ndef allowed_file(filename):\n    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS\ndef login_required(f):\n    def decorated_function(*args, **kwargs):\n        if 'logged_in' not in session:\n            return redirect(url_for('admin_login'))\n        return f(*args, **kwargs)\n    decorated_function.__name__ = f.__name__\n    return decorated_function",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "RAGSystem",
+        "kind": 5,
+        "importPath": "rag_system",
+        "description": "rag_system",
+        "peekOfCode": "RAGSystem = RefactoredRAGSystem\n# Export the recovery function\n__all__ = ['RAGSystem', 'recover_rag_system']\n# If this file is run directly, perform recovery\nif __name__ == \"__main__\":\n    print(\"=== RAG SYSTEM REFACTORING COMPLETE ===\")\n    print(\"Testing refactored system...\")\n    try:\n        rag = recover_rag_system()\n        status = rag.get_system_status()",
+        "detail": "rag_system",
+        "documentation": {}
+    },
+    {
+        "label": "__all__",
+        "kind": 5,
+        "importPath": "rag_system",
+        "description": "rag_system",
+        "peekOfCode": "__all__ = ['RAGSystem', 'recover_rag_system']\n# If this file is run directly, perform recovery\nif __name__ == \"__main__\":\n    print(\"=== RAG SYSTEM REFACTORING COMPLETE ===\")\n    print(\"Testing refactored system...\")\n    try:\n        rag = recover_rag_system()\n        status = rag.get_system_status()\n        print(\"✅ System initialized successfully!\")\n        print(f\"📁 Categories: {len(status.categories)}\")",
+        "detail": "rag_system",
+        "documentation": {}
+    }
+]

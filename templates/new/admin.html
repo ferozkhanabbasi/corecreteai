@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConcreteAI - Admin Panel</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe', 
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a'
+                        }
+                    },
+                    fontFamily: {
+                        'mono': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Import Landing Page Color Variables */
+        :root {
+            /* Primary Brand Colors - Professional Slate/Blue Theme */
+            --primary-50: #f8fafc;
+            --primary-100: #f1f5f9;
+            --primary-200: #e2e8f0;
+            --primary-300: #cbd5e1;
+            --primary-400: #94a3b8;
+            --primary-500: #64748b;
+            --primary-600: #475569;
+            --primary-700: #334155;
+            --primary-800: #1e293b;
+            --primary-900: #0f172a;
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            
+            /* Secondary Colors - Blue Accents */
+            --secondary-50: #eff6ff;
+            --secondary-100: #dbeafe;
+            --secondary-200: #bfdbfe;
+            --secondary-300: #93c5fd;
+            --secondary-400: #60a5fa;
+            --secondary-500: #3b82f6;
+            --secondary-600: #2563eb;
+            --secondary-700: #1d4ed8;
+            --secondary: var(--secondary-600);
+            
+            /* Neutral Colors - Dark Slate Theme */
+            --gray-25: #0f172a;
+            --gray-50: #1e293b;
+            --gray-100: #334155;
+            --gray-200: #475569;
+            --gray-300: #64748b;
+            --gray-400: #94a3b8;
+            --gray-500: #cbd5e1;
+            --gray-600: #e2e8f0;
+            --gray-700: #f1f5f9;
+            --gray-800: #f8fafc;
+            --gray-900: #ffffff;
+            
+            /* Gradients - Dark Slate Professional Theme */
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary-500) 0%, var(--secondary-700) 100%);
+            --gradient-hero: linear-gradient(to bottom right, #0f172a, #1e3a8a, #0f172a);
+            --gradient-card: linear-gradient(145deg, rgba(30, 41, 59, 0.5) 0%, rgba(30, 41, 59, 0.3) 100%);
+            --gradient-glass: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            --gradient-glass-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+            
+            /* Shadows - Dark Theme Depth System */
+            --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.2);
+            --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.4);
+            --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Chat Sidebar with Dark Theme (same as chat page) */
+        .chat-sidebar {
+            background: var(--gradient-card);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-glass);
+        }
+        
+        /* Main Admin Area with Dark Background */
+        .admin-main {
+            background: var(--gradient-hero);
+            min-height: 100vh;
+        }
+        
+        /* Navigation Header - Glass Effect */
+        .main-nav {
+            background: var(--gradient-glass) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            backdrop-filter: blur(20px);
+        }
+
+        /* Admin Cards - Dark Theme */
+        .admin-card {
+            background: var(--gradient-glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray-900);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .admin-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Form Elements - Improved Contrast */
+        .form-input {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            color: white !important;
+            backdrop-filter: blur(10px);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            width: 100%;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-light) !important;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+            background: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Select dropdown specific styling */
+        .form-input select,
+        select.form-input {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            color: white !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-input option,
+        select.form-input option {
+            background: var(--gray-50) !important;
+            color: white !important;
+            padding: 8px 12px;
+        }
+
+        /* Labels for better contrast */
+        .form-label {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: block;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* File Upload Area - Dark Theme */
+        .file-upload {
+            background: var(--gradient-glass);
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 1rem 0;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-light);
+            background: var(--gradient-glass-hover);
+        }
+
+        .file-upload.dragover {
+            border-color: var(--primary);
+            background: var(--gradient-glass-hover);
+            transform: scale(1.02);
+        }
+
+        /* Buttons - Improved Hover Effects */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Enhanced Stats Cards - Fixed Layout Shift */
+        .stat-card {
+            background: var(--gradient-glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(15px);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 160px;
+            cursor: pointer;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            z-index: -1;
+        }
+
+        .stat-card:hover {
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .stat-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .stat-card-categories:hover::before {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .stat-card-documents:hover::before {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+
+        .stat-card-security:hover::before {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+
+        .stat-card-uptime:hover::before {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .stat-icon {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover .stat-icon {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .stat-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-label {
+            opacity: 0.9;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-trend {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .stat-card:hover .stat-trend {
+            opacity: 0.7;
+        }
+
+        .stat-status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        /* Enhanced Quick Action Cards - Fixed Contrast & Layout Shift */
+        .quick-action-card {
+            background: var(--gradient-glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(15px);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            z-index: 0;
+        }
+
+        .quick-action-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15);
+        }
+
+        .quick-action-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .quick-action-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.2s ease;
+        }
+
+        .quick-action-icon.manage-docs {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+        }
+
+        .quick-action-icon.categories {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .quick-action-icon.analytics {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+        }
+
+        .quick-action-card:hover .quick-action-icon {
+            transform: scale(1.05);
+        }
+
+        .quick-action-content {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quick-action-title {
+            color: white;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .quick-action-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.875rem;
+            line-height: 1.4;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .quick-action-arrow {
+            color: rgba(255, 255, 255, 0.6);
+            opacity: 0;
+            transition: all 0.2s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quick-action-card:hover .quick-action-arrow {
+            opacity: 1;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .quick-action-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Enhanced Recent Activity - Improved Contrast */
+        .recent-activity-container {
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-activity-state {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .empty-activity-icon {
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-activity-title {
+            color: white;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .empty-activity-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            max-width: 400px;
+            margin: 0 auto;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            margin-bottom: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            transition: all 0.2s ease;
+        }
+
+        .activity-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            color: white;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .activity-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.875rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .activity-time {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.75rem;
+            text-align: right;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Modern Category Cards - Fixed Contrast & Layout Shift */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .modern-category-card {
+            background: var(--gradient-glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            padding: 0;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(15px);
+            position: relative;
+        }
+
+        .modern-category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            z-index: 0;
+        }
+
+        .modern-category-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.12);
+        }
+
+        .modern-category-card:hover::before {
+            opacity: 0.03;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 1.5rem 0 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: transform 0.2s ease;
+        }
+
+        .modern-category-card:hover .category-icon {
+            transform: scale(1.05);
+        }
+
+        .category-actions {
+            display: flex;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .modern-category-card:hover .category-actions {
+            opacity: 1;
+        }
+
+        .category-action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-rename-btn:hover {
+            background: rgba(59, 130, 246, 0.3);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+
+        .category-delete-btn:hover {
+            background: rgba(239, 68, 68, 0.3);
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+
+        .category-content {
+            padding: 1rem 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-title {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .category-rename-input {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(59, 130, 246, 0.5);
+            border-radius: 0.5rem;
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            padding: 0.5rem;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .category-rename-input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .category-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.875rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-footer {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-progress {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.75rem;
+            text-align: right;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .empty-categories-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--gradient-glass);
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(15px);
+        }
+
+        .empty-categories-icon {
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 2rem;
+        }
+
+        .empty-categories-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .empty-categories-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            max-width: 400px;
+            margin: 0 auto;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Document List */
+        .document-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .document-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Processing Status */
+        .processing-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            height: 0.5rem;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .progress-fill.failed {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .progress-fill.completed {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        /* Enhanced Modern Alerts */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            border: 1px solid;
+            backdrop-filter: blur(15px);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .alert::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: currentColor;
+        }
+
+        .alert-success {
+            background: var(--gradient-glass);
+            border-color: rgba(16, 185, 129, 0.3);
+            color: #10b981;
+        }
+
+        .alert-success::after {
+            content: '✓';
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .alert-error {
+            background: var(--gradient-glass);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .alert-error::after {
+            content: '⚠';
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .alert:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Loading States */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            backdrop-filter: blur(5px);
+        }
+
+        .loading-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--gradient-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-glass);
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        .btn-loading {
+            position: relative;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .btn-loading::after {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            margin: auto;
+            border: 2px solid transparent;
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Navigation - Dark Theme Overrides */
+        .nav-link {
+            color: var(--gray-300);
+            transition: all 0.2s ease;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+        
+        .nav-link:hover {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .nav-link.active {
+            color: white !important;
+            background: rgba(255, 255, 255, 0.12) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Chat Navigation Links - Match exact chat page styling with higher specificity */
+        .chat-sidebar .chat-nav-link {
+            color: var(--gray-300) !important;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            border-radius: 0.75rem;
+            border: 1px solid transparent;
+        }
+        
+        .chat-sidebar .chat-nav-link:hover {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            transform: translateY(-1px);
+        }
+        
+        .chat-sidebar .chat-nav-link.active {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            transform: translateY(-1px);
+        }
+
+        /* Ensure consistent styling across all navigation */
+        nav .chat-nav-link {
+            color: var(--gray-300);
+            transition: all 0.2s ease;
+            text-decoration: none;
+            border-radius: 0.75rem;
+            border: 1px solid transparent;
+        }
+        
+        nav .chat-nav-link:hover {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        nav .chat-nav-link.active {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            transform: translateY(-1px);
+        }
+
+        /* Override any default link styling */
+        a.chat-nav-link {
+            text-decoration: none !important;
+        }
+
+        a.chat-nav-link:hover,
+        a.chat-nav-link:focus,
+        a.chat-nav-link:visited {
+            text-decoration: none !important;
+        }
+
+        /* Ensure icons and text inherit proper colors */
+        .chat-nav-link i,
+        .chat-nav-link span {
+            color: inherit;
+        }
+
+        /* Login Form - Dark Theme */
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--gradient-card);
+            border-radius: 1rem;
+            box-shadow: var(--shadow-glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+        }
+
+        .login-form h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--gray-300);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .chat-sidebar {
+                transform: translateX(-100%);
+            }
+
+            .chat-sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0 !important;
+            }
+        }
+
+        /* Mobile menu styling */
+        .mobile-menu {
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-btn {
+            transition: all 0.2s ease;
+        }
+
+        .mobile-nav-link {
+            color: var(--gray-300);
+            transition: all 0.2s ease;
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hide scrollbar but keep functionality */
+        .documents-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .documents-list::-webkit-scrollbar-track {
+            background: rgba(71, 85, 105, 0.3);
+            border-radius: 10px;
+        }
+
+        .documents-list::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 10px;
+        }
+
+        .documents-list::-webkit-scrollbar-thumb:hover {
+            background: var(--gradient-secondary);
+        }
+    </style>
+</head>
+
+<body class="admin-main">
+    {% if not logged_in %}
+    <!-- Login Screen -->
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="login-form">
+            <div class="text-center mb-6">
+                <i data-lucide="shield-check" class="w-12 h-12 mx-auto mb-4 text-blue-400"></i>
+                <h2>Admin Login</h2>
+                <p class="text-gray-400 text-sm">Secure access to ConcreteAI administration</p>
+            </div>
+
+            {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" class="space-y-4">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" class="form-input" required autocomplete="username" placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-input" required autocomplete="current-password" placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn btn-primary w-full">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    Login
+                </button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+
+    <!-- Navigation -->
+    <nav class="main-nav fixed top-0 left-0 right-0 z-50" style="background: var(--gradient-glass); border-bottom: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-3">
+                        <img src="{{ url_for('static', filename='images/c.png') }}" alt="ConcreteAI" class="w-8 h-8" />
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="/" class="nav-link px-3 py-2 rounded-md text-sm font-medium">
+                            <i data-lucide="home" class="w-4 h-4 inline mr-2"></i>Home
+                        </a>
+                        <a href="/chat" class="nav-link px-3 py-2 rounded-md text-sm font-medium">
+                            <i data-lucide="message-circle" class="w-4 h-4 inline mr-2"></i>Chat
+                        </a>
+                        <a href="/admin" class="nav-link active px-3 py-2 rounded-md text-sm font-medium">
+                            <i data-lucide="settings" class="w-4 h-4 inline mr-2"></i>Admin
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn p-2 rounded-md" style="color: var(--gray-300); transition: all 0.2s;"
+                            onmouseover="this.style.color='white'"
+                            onmouseout="this.style.color='var(--gray-300)'">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="mobile-menu md:hidden hidden backdrop-blur-md" style="background: rgba(0,0,0,0.8); border-top: 1px solid rgba(255,255,255,0.2);">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="/" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium">
+                    <i data-lucide="home" class="w-4 h-4 inline mr-2"></i>Home
+                </a>
+                <a href="/chat" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium">
+                    <i data-lucide="message-circle" class="w-4 h-4 inline mr-2"></i>Chat
+                </a>
+                <a href="/admin" class="mobile-nav-link active block px-3 py-2 rounded-md text-base font-medium">
+                    <i data-lucide="settings" class="w-4 h-4 inline mr-2"></i>Admin
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Admin Container -->
+    <div class="admin-container pt-16 h-screen flex">
+        <!-- Admin Sidebar -->
+        <div class="chat-sidebar fixed inset-y-0 left-0 z-40 w-72 pt-16 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+            <!-- Sidebar overlay for mobile -->
+            <div class="sidebar-overlay fixed inset-0 z-30 bg-black/50 opacity-0 pointer-events-none lg:hidden transition-opacity duration-300"></div>
+            
+            <div class="flex flex-col h-full">
+                <!-- Sidebar Header -->
+                <div class="flex items-center justify-between p-4">
+                    <div class="flex items-center space-x-2">
+                        <!-- Empty header for clean look -->
+                    </div>
+                    <button class="sidebar-close lg:hidden text-gray-400 hover:text-white hover:bg-white/10 p-1 rounded transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Admin Navigation -->
+                <nav class="flex-1 p-4 space-y-2">
+                    <a href="#overview" class="chat-nav-link active flex items-center p-3 rounded-lg">
+                        <i data-lucide="pie-chart" class="w-5 h-5 mr-3"></i>
+                        Overview
+                    </a>
+                    <a href="#manage-docs" class="chat-nav-link flex items-center p-3 rounded-lg">
+                        <i data-lucide="folder-plus" class="w-5 h-5 mr-3"></i>
+                        Manage Docs
+                    </a>
+                    <a href="#categories" class="chat-nav-link flex items-center p-3 rounded-lg">
+                        <i data-lucide="folder" class="w-5 h-5 mr-3"></i>
+                        Categories
+                    </a>
+                    <a href="#analytics" class="chat-nav-link flex items-center p-3 rounded-lg">
+                        <i data-lucide="bar-chart" class="w-5 h-5 mr-3"></i>
+                        Analytics
+                        <span class="ml-auto px-2 py-1 bg-blue-500/20 text-blue-300 text-xs rounded-full border border-blue-400/30">New</span>
+                    </a>
+                    
+                    <!-- Admin Tools Section -->
+                    <div class="admin-tools-section">
+                        <button class="admin-tools-toggle flex items-center p-3 text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200 w-full text-left">
+                            <i data-lucide="settings" class="w-5 h-5 mr-3"></i>
+                            Admin Tools
+                            <i data-lucide="chevron-right" class="w-4 h-4 ml-auto transition-transform duration-200"></i>
+                        </button>
+                        <div class="admin-tools-submenu ml-8 mt-2 space-y-1 hidden">
+                            <a href="/admin/logout" onclick="clearAuthCache()" class="block p-2 text-sm text-gray-400 hover:text-white hover:bg-white/10 rounded transition-all duration-200">
+                                <i data-lucide="log-out" class="w-4 h-4 inline mr-2"></i>Logout
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Sidebar Status -->
+                <div class="p-4 border-t border-white/10">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-400">System Status</span>
+                            <span class="text-green-400 font-medium flex items-center">
+                                <div class="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></div>
+                                Online
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-400">Categories</span>
+                            <span class="text-blue-400 font-medium" id="sidebar-categories-count">{{ categories|length }}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-400">Documents</span>
+                            <span class="text-blue-400 font-medium" id="sidebar-documents-count">{{ documents|length }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Admin Area -->
+        <div class="main-content flex-1 lg:ml-72 flex flex-col">
+            <!-- Admin Header -->
+            <div class="admin-header flex-shrink-0" style="background: var(--gradient-glass); border-bottom: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px);">
+                <div class="flex items-center justify-between p-4">
+                    <div class="flex items-center space-x-3">
+                        <button class="sidebar-toggle lg:hidden p-2 rounded-lg transition-colors" style="color: var(--gray-300);"
+                                onmouseover="this.style.color='white'; this.style.backgroundColor='rgba(255,255,255,0.1)'"
+                                onmouseout="this.style.color='var(--gray-300)'; this.style.backgroundColor='transparent'">
+                            <i data-lucide="menu" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Content Sections -->
+            
+            <!-- Overview Section -->
+            <div id="overview-section" class="content-section flex-1 p-6">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-semibold text-white mb-2">System Overview</h2>
+                    <p class="text-gray-400">Monitor and manage your ConcreteAI system</p>
+                </div>
+
+                <!-- Enhanced Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card stat-card-categories group">
+                        <div class="stat-icon">
+                            <i data-lucide="folder" class="w-8 h-8"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="totalCategories">{{ categories|length }}</div>
+                            <div class="stat-label">Categories</div>
+                        </div>
+                        <div class="stat-trend">
+                            <i data-lucide="trending-up" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card stat-card-documents group">
+                        <div class="stat-icon">
+                            <i data-lucide="file-text" class="w-8 h-8"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="totalDocuments">{{ documents|length }}</div>
+                            <div class="stat-label">Documents</div>
+                        </div>
+                        <div class="stat-trend">
+                            <i data-lucide="trending-up" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card stat-card-security group">
+                        <div class="stat-icon">
+                            <i data-lucide="shield-check" class="w-8 h-8"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Local & Secure</div>
+                        </div>
+                        <div class="stat-status">
+                            <div class="status-dot bg-green-400"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card stat-card-uptime group">
+                        <div class="stat-icon">
+                            <i data-lucide="clock" class="w-8 h-8"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Available</div>
+                        </div>
+                        <div class="stat-status">
+                            <div class="status-dot bg-green-400 animate-pulse"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Quick Actions -->
+                <div class="admin-card">
+                    <h3 class="text-xl font-semibold text-white mb-6 flex items-center">
+                        <div class="p-2 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg mr-3">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        Quick Actions
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="quick-action-card" onclick="showSection('manage-docs')">
+                            <div class="quick-action-icon manage-docs">
+                                <i data-lucide="folder-plus" class="w-6 h-6"></i>
+                            </div>
+                            <div class="quick-action-content">
+                                <h4 class="quick-action-title">Manage Documents</h4>
+                                <p class="quick-action-description">Upload and organize your documents</p>
+                            </div>
+                            <div class="quick-action-arrow">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-action-card" onclick="showSection('categories')">
+                            <div class="quick-action-icon categories">
+                                <i data-lucide="tag" class="w-6 h-6"></i>
+                            </div>
+                            <div class="quick-action-content">
+                                <h4 class="quick-action-title">Add Category</h4>
+                                <p class="quick-action-description">Create new content categories</p>
+                            </div>
+                            <div class="quick-action-arrow">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-action-card" onclick="showSection('analytics')">
+                            <div class="quick-action-icon analytics">
+                                <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                            </div>
+                            <div class="quick-action-content">
+                                <h4 class="quick-action-title">View Analytics</h4>
+                                <p class="quick-action-description">Monitor system performance</p>
+                            </div>
+                            <div class="quick-action-arrow">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Recent Activity -->
+                <div class="admin-card">
+                    <h3 class="text-xl font-semibold text-white mb-6 flex items-center">
+                        <div class="p-2 bg-gradient-to-br from-green-500 to-green-600 rounded-lg mr-3">
+                            <i data-lucide="activity" class="w-5 h-5"></i>
+                        </div>
+                        Recent Activity
+                    </h3>
+                    <div id="recent-activity" class="recent-activity-container">
+                        <div class="empty-activity-state">
+                            <div class="empty-activity-icon">
+                                <i data-lucide="clock" class="w-12 h-12"></i>
+                            </div>
+                            <h4 class="empty-activity-title">No Recent Activity</h4>
+                            <p class="empty-activity-description">
+                                Activity will appear here as you upload documents, create categories, and manage your system.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Docs Section -->
+            <div id="manage-docs-section" class="content-section hidden flex-1 p-6">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-semibold text-white mb-2">Manage Documents</h2>
+                    <p class="text-gray-400">Upload new documents and manage existing files</p>
+                </div>
+
+                <div id="alerts"></div>
+
+                <!-- Upload Documents Card -->
+                <div class="admin-card">
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <i data-lucide="upload" class="w-5 h-5 mr-2"></i>
+                        Upload Documents & Videos
+                    </h3>
+                    <form id="uploadForm">
+                        <div class="mb-4">
+                            <label for="category" class="form-label">Select Category</label>
+                            <select id="category" name="category" class="form-input" required>
+                                <option value="">Choose a category...</option>
+                                {% for cat in categories %}
+                                <option value="{{ cat }}">{{ cat }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="file-upload" id="fileUpload">
+                            <div class="mb-4">
+                                <i data-lucide="folder-open" class="w-12 h-12 mx-auto mb-4 text-blue-400"></i>
+                            </div>
+                            <h4 class="text-lg font-semibold text-white mb-2">Drag & Drop Files Here</h4>
+                            <p class="text-gray-400 mb-2">or click to browse</p>
+                            <p class="text-sm text-gray-500">Supported: PDF, DOCX, XLSX, CSV, MP4, AVI, MOV, WMV, MKV</p>
+                            <input type="file" id="fileInput" name="file" style="display: none;"
+                                accept=".pdf,.docx,.xlsx,.csv,.mp4,.avi,.mov,.wmv,.mkv" multiple>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="uploadBtn">
+                            <i data-lucide="upload" class="w-4 h-4"></i>
+                            Upload & Process
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Processing Status Section -->
+                <div id="processingStatus" style="display: none;">
+                    <div class="admin-card">
+                        <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                            <i data-lucide="activity" class="w-5 h-5 mr-2"></i>
+                            Processing Status
+                        </h3>
+                        <div id="processingList"></div>
+                    </div>
+                </div>
+
+                <!-- View Documents Card -->
+                <div class="admin-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-white flex items-center">
+                            <i data-lucide="file-text" class="w-5 h-5 mr-2"></i>
+                            All Documents ({{ documents|length }})
+                        </h3>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="refreshDocuments()" class="btn btn-primary btn-sm">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                Refresh
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="documents-list max-h-96 overflow-y-auto">
+                        {% if documents %}
+                            {% for doc in documents %}
+                            <div class="document-item" id="doc-{{ doc.id }}">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-3">
+                                        {% if doc.file_type == 'video' %}
+                                            <i data-lucide="play-circle" class="w-5 h-5 text-red-400"></i>
+                                        {% else %}
+                                            <i data-lucide="file-text" class="w-5 h-5 text-blue-400"></i>
+                                        {% endif %}
+                                        <div>
+                                            <div class="font-medium text-white">{{ doc.filename }}</div>
+                                            <div class="text-sm text-gray-400">
+                                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-blue-500/20 text-blue-300 border border-blue-400/30 mr-2">
+                                                    {{ doc.category }}
+                                                </span>
+                                                • {{ doc.upload_date }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="viewDocument('{{ doc.id }}')" class="btn btn-primary btn-sm" title="View Details">
+                                        <i data-lucide="eye" class="w-4 h-4"></i>
+                                    </button>
+                                    <button onclick="deleteDocument('{{ doc.id }}')" class="btn btn-danger btn-sm" title="Delete Document">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="text-center py-8">
+                                <i data-lucide="folder-open" class="w-12 h-12 mx-auto mb-4 text-gray-400"></i>
+                                <p class="text-gray-400">No documents uploaded yet</p>
+                                <p class="text-sm text-gray-500 mt-2">Upload your first document using the form above</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div id="categories-section" class="content-section hidden flex-1 p-6">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-semibold text-white mb-2">Manage Categories</h2>
+                    <p class="text-gray-400">Create and organize content categories</p>
+                </div>
+
+                <div class="admin-card">
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <i data-lucide="plus-circle" class="w-5 h-5 mr-2"></i>
+                        Create New Category
+                    </h3>
+                    <form id="categoryForm" class="mb-6">
+                        <div class="mb-4">
+                            <label for="categoryName" class="form-label">Category Name</label>
+                            <input type="text" id="categoryName" name="name" class="form-input" placeholder="Enter category name..." required>
+                        </div>
+                        <button type="submit" class="btn btn-success" id="categoryBtn">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Create Category
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Enhanced Categories Management -->
+                <div class="admin-card">
+                    <h3 class="text-xl font-semibold text-white mb-6 flex items-center">
+                        <div class="p-2 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg mr-3">
+                            <i data-lucide="folder" class="w-5 h-5"></i>
+                        </div>
+                        Existing Categories
+                        <span class="ml-auto text-sm text-gray-400 font-normal">{{ categories|length }} categories</span>
+                    </h3>
+                    <div class="categories-grid" id="categoriesGrid">
+                        {% for category in categories %}
+                        <div class="modern-category-card" data-category="{{ category }}">
+                            <div class="category-header">
+                                <div class="category-icon">
+                                    <i data-lucide="folder" class="w-5 h-5"></i>
+                                </div>
+                                <div class="category-actions">
+                                    <button class="category-action-btn category-rename-btn" 
+                                            data-category-name="{{ category }}"
+                                            title="Rename Category">
+                                        <i data-lucide="edit-2" class="w-4 h-4"></i>
+                                    </button>
+                                    <button class="category-action-btn category-delete-btn" 
+                                            data-category-name="{{ category }}"
+                                            title="Delete Category">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="category-content">
+                                <h4 class="category-title" id="category-title-{{ loop.index }}">{{ category }}</h4>
+                                <input type="text" class="category-rename-input" 
+                                       id="category-input-{{ loop.index }}" 
+                                       value="{{ category }}" 
+                                       style="display: none;"
+                                       onblur="cancelCategoryRename('{{ category }}')"
+                                       onkeypress="handleCategoryRename(event, '{{ category }}')">
+                                
+                                <div class="category-stats">
+                                    <div class="category-stat">
+                                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                                        <span>{{ documents|selectattr('category', 'equalto', category)|list|length }} documents</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="category-footer">
+                                <div class="category-progress">
+                                    {% set doc_count = documents|selectattr('category', 'equalto', category)|list|length %}
+                                    {% set max_docs = documents|length if documents|length > 0 else 1 %}
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: {{ (doc_count / max_docs * 100)|round }}%"></div>
+                                    </div>
+                                    <span class="progress-text">{{ ((doc_count / max_docs * 100)|round) }}% of total</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        
+                        {% if not categories %}
+                        <div class="empty-categories-state">
+                            <div class="empty-categories-icon">
+                                <i data-lucide="folder-plus" class="w-12 h-12"></i>
+                            </div>
+                            <h4 class="empty-categories-title">No Categories Yet</h4>
+                            <p class="empty-categories-description">
+                                Create your first category to start organizing your documents.
+                            </p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analytics-section" class="content-section hidden flex-1 p-6">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-semibold text-white mb-2">Analytics</h2>
+                    <p class="text-gray-400">System usage and performance metrics</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="admin-card">
+                        <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                            <i data-lucide="bar-chart" class="w-5 h-5 mr-2"></i>
+                            Document Distribution
+                        </h3>
+                        <div class="space-y-3">
+                            {% for category in categories %}
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-300">{{ category }}</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-24 h-2 bg-gray-600 rounded-full overflow-hidden">
+                                        {% set doc_count = documents|selectattr('category', 'equalto', category)|list|length %}
+                                        {% set max_docs = documents|length if documents|length > 0 else 1 %}
+                                        <div class="h-full bg-blue-500" style="width: {{ (doc_count / max_docs * 100)|round }}%"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-400">{{ documents|selectattr('category', 'equalto', category)|list|length }}</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                            <i data-lucide="pie-chart" class="w-5 h-5 mr-2"></i>
+                            System Health
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-300">Storage Usage</span>
+                                <span class="text-green-400">Optimal</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-300">Index Status</span>
+                                <span class="text-green-400">Up to date</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-300">Response Time</span>
+                                <span class="text-green-400">< 2s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3 class="text-white font-semibold mb-2">Processing...</h3>
+            <p class="text-gray-400" id="loadingMessage">Please wait while we process your request.</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Sidebar toggle functionality
+        const sidebarToggle = document.querySelector('.sidebar-toggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const sidebarClose = document.querySelector('.sidebar-close');
+        const chatSidebar = document.querySelector('.chat-sidebar');
+        const sidebarOverlay = document.querySelector('.sidebar-overlay');
+
+        function toggleSidebar() {
+            chatSidebar.classList.toggle('-translate-x-full');
+            sidebarOverlay.classList.toggle('opacity-0');
+            sidebarOverlay.classList.toggle('pointer-events-none');
+        }
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        sidebarToggle?.addEventListener('click', toggleSidebar);
+        mobileMenuBtn?.addEventListener('click', toggleMobileMenu);
+        sidebarClose?.addEventListener('click', toggleSidebar);
+        sidebarOverlay?.addEventListener('click', toggleSidebar);
+
+        // Navigation functionality
+        const navLinks = document.querySelectorAll('.chat-nav-link');
+        const contentSections = document.querySelectorAll('.content-section');
+
+        // Admin tools submenu functionality
+        const adminToolsToggle = document.querySelector('.admin-tools-toggle');
+        const adminToolsSubmenu = document.querySelector('.admin-tools-submenu');
+        const adminToolsChevron = adminToolsToggle?.querySelector('[data-lucide="chevron-right"]');
+
+        if (adminToolsToggle && adminToolsSubmenu) {
+            adminToolsToggle.addEventListener('click', () => {
+                adminToolsSubmenu.classList.toggle('hidden');
+                if (adminToolsChevron) {
+                    adminToolsChevron.style.transform = adminToolsSubmenu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(90deg)';
+                }
+            });
+        }
+
+        function showSection(sectionName) {
+            currentSection = sectionName;
+            
+            // Hide all sections
+            contentSections.forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Remove active class from all nav links
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Show target section
+            const targetSection = document.getElementById(sectionName + '-section');
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+
+            // Add active class to corresponding nav link
+            const targetLink = document.querySelector(`[href="#${sectionName}"]`);
+            if (targetLink) {
+                targetLink.classList.add('active');
+            }
+
+            // Close sidebar on mobile
+            if (window.innerWidth < 1024) {
+                toggleSidebar();
+            }
+        }
+
+        // Add click listeners to nav links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const href = link.getAttribute('href');
+                const sectionName = href.substring(1); // Remove the '#'
+                showSection(sectionName);
+            });
+        });
+
+        // File upload functionality
+        const fileUpload = document.getElementById('fileUpload');
+        const fileInput = document.getElementById('fileInput');
+
+        if (fileUpload && fileInput) {
+            fileUpload.addEventListener('click', () => fileInput.click());
+
+            fileUpload.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileUpload.classList.add('dragover');
+            });
+
+            fileUpload.addEventListener('dragleave', () => {
+                fileUpload.classList.remove('dragover');
+            });
+
+            fileUpload.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileUpload.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                handleFiles(files);
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    updateFileUploadText(e.target.files);
+                }
+            });
+        }
+
+        function handleFiles(files) {
+            if (files.length > 0) {
+                fileInput.files = files;
+                updateFileUploadText(files);
+            }
+        }
+
+        // Store current section state and processing status
+        let currentSection = 'overview';
+        let processingItems = {};
+        let statusPollingInterval;
+
+        function stayOnCurrentTab() {
+            // Force refresh without redirect
+            setTimeout(() => {
+                fetch(window.location.href)
+                    .then(response => response.text())
+                    .then(html => {
+                        const parser = new DOMParser();
+                        const newDoc = parser.parseFromString(html, 'text/html');
+
+                        // Update stats
+                        const newStats = newDoc.querySelectorAll('.stat-number');
+                        const currentStats = document.querySelectorAll('.stat-number');
+                        newStats.forEach((stat, index) => {
+                            if (currentStats[index]) {
+                                currentStats[index].textContent = stat.textContent;
+                            }
+                        });
+
+                        // Update content based on current section
+                        if (currentSection === 'categories') {
+                            const newCategoriesGrid = newDoc.getElementById('categoriesGrid');
+                            const currentCategoriesGrid = document.getElementById('categoriesGrid');
+                            if (newCategoriesGrid && currentCategoriesGrid) {
+                                currentCategoriesGrid.innerHTML = newCategoriesGrid.innerHTML;
+                            }
+                        }
+
+                        // Update counters
+                        updateCounters();
+
+                        // Reinitialize icons
+                        if (typeof lucide !== 'undefined') {
+                            lucide.createIcons();
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error refreshing content:', error);
+                    });
+            }, 1500);
+        }
+
+        function updateFileUploadText(files) {
+            const uploadText = fileUpload.querySelector('h4');
+            if (files.length === 1) {
+                uploadText.textContent = `Selected: ${files[0].name}`;
+            } else if (files.length > 1) {
+                uploadText.textContent = `Selected: ${files.length} files`;
+            } else {
+                uploadText.textContent = 'Drag & Drop Files Here';
+            }
+        }
+
+        // Form submissions
+        const uploadForm = document.getElementById('uploadForm');
+        if (uploadForm) {
+            uploadForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const formData = new FormData();
+                const fileInput = document.getElementById('fileInput');
+                const categorySelect = document.getElementById('category');
+                const uploadBtn = document.getElementById('uploadBtn');
+                const files = Array.from(fileInput.files);
+
+                if (files.length === 0) {
+                    showAlert('Please select at least one file', 'error');
+                    return;
+                }
+
+                if (!categorySelect.value) {
+                    showAlert('Please select a category', 'error');
+                    return;
+                }
+
+                // Show loading states
+                showLoading('Uploading files...');
+                setButtonLoading(uploadBtn, true);
+
+                try {
+                    if (files.length === 1) {
+                        // Single file upload
+                        formData.append('file', files[0]);
+                        formData.append('category', categorySelect.value);
+
+                        const response = await fetch('/api/upload', {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        const result = await response.json();
+                        handleUploadResult(result, files[0].name);
+                    } else {
+                        // Multiple file upload
+                        files.forEach(file => formData.append('files', file));
+                        formData.append('category', categorySelect.value);
+
+                        const response = await fetch('/api/upload_multiple', {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        const result = await response.json();
+                        handleMultipleUploadResult(result);
+                    }
+
+                    uploadForm.reset();
+                    updateFileUploadText([]);
+
+                } catch (error) {
+                    showAlert('Upload failed. Please try again.', 'error');
+                } finally {
+                    hideLoading();
+                    setButtonLoading(uploadBtn, false);
+                }
+            });
+        }
+
+        function handleUploadResult(result, filename) {
+            if (result.success) {
+                showAlert(result.message, 'success');
+
+                if (result.is_video) {
+                    addProcessingItem(result.doc_id, filename, 'queued');
+                    startStatusPolling();
+                }
+
+                stayOnCurrentTab();
+            } else {
+                showAlert(result.message, 'error');
+            }
+        }
+
+        function handleMultipleUploadResult(result) {
+            if (result.success) {
+                showAlert(result.message, 'success');
+
+                // Add processing items for videos
+                result.results.forEach(item => {
+                    if (item.is_video && item.success) {
+                        addProcessingItem(item.doc_id, item.filename, 'queued');
+                    }
+                });
+
+                if (result.results.some(item => item.is_video)) {
+                    startStatusPolling();
+                }
+
+                stayOnCurrentTab();
+            } else {
+                showAlert(result.message, 'error');
+            }
+        }
+
+        function addProcessingItem(docId, filename, status) {
+            const processingStatus = document.getElementById('processingStatus');
+            const processingList = document.getElementById('processingList');
+
+            processingStatus.style.display = 'block';
+
+            const item = document.createElement('div');
+            item.className = 'processing-item';
+            item.id = `processing-${docId}`;
+
+            item.innerHTML = `
+                <div class="flex justify-between items-center mb-2">
+                    <div class="flex items-center">
+                        <i data-lucide="video" class="w-4 h-4 mr-2 text-yellow-400"></i>
+                        <span class="text-white font-medium">${filename}</span>
+                    </div>
+                    <span class="text-sm text-gray-400 status-${status}">Queued</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="processing-message text-sm text-gray-400 mt-1">Waiting to start processing...</div>
+            `;
+
+            processingList.appendChild(item);
+            processingItems[docId] = { filename, element: item };
+
+            // Reinitialize icons
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+
+        function updateProcessingItem(docId, statusData) {
+            const item = processingItems[docId];
+            if (!item) return;
+
+            const statusElement = item.element.querySelector('.status-' + statusData.status.toLowerCase());
+            const progressFill = item.element.querySelector('.progress-fill');
+            const messageElement = item.element.querySelector('.processing-message');
+
+            if (statusElement) {
+                statusElement.textContent = statusData.status.charAt(0).toUpperCase() + statusData.status.slice(1);
+            }
+
+            progressFill.style.width = `${statusData.progress || 0}%`;
+
+            if (statusData.status === 'completed') {
+                progressFill.classList.add('completed');
+            } else if (statusData.status === 'failed') {
+                progressFill.classList.add('failed');
+            }
+
+            messageElement.textContent = statusData.message || '';
+
+            // Remove completed/failed items after delay
+            if (statusData.status === 'completed' || statusData.status === 'failed') {
+                setTimeout(() => {
+                    item.element.remove();
+                    delete processingItems[docId];
+
+                    if (Object.keys(processingItems).length === 0) {
+                        document.getElementById('processingStatus').style.display = 'none';
+                        stopStatusPolling();
+                    }
+
+                    if (statusData.status === 'completed') {
+                        stayOnCurrentTab();
+                    }
+                }, statusData.status === 'completed' ? 3000 : 10000);
+            }
+        }
+
+        function startStatusPolling() {
+            if (statusPollingInterval) return;
+
+            statusPollingInterval = setInterval(async () => {
+                try {
+                    const response = await fetch('/api/all_processing_status');
+                    const allStatuses = await response.json();
+
+                    Object.entries(processingItems).forEach(([docId, item]) => {
+                        if (allStatuses[docId]) {
+                            updateProcessingItem(docId, allStatuses[docId]);
+                        }
+                    });
+
+                } catch (error) {
+                    console.error('Error polling status:', error);
+                }
+            }, 1000);
+        }
+
+        function stopStatusPolling() {
+            if (statusPollingInterval) {
+                clearInterval(statusPollingInterval);
+                statusPollingInterval = null;
+            }
+        }
+
+        const categoryForm = document.getElementById('categoryForm');
+        if (categoryForm) {
+            categoryForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const formData = new FormData(categoryForm);
+                const categoryName = formData.get('name').trim();
+                const addBtn = e.target.querySelector('button[type="submit"]');
+
+                if (!categoryName) {
+                    showAlert('Please enter a category name', 'error');
+                    return;
+                }
+
+                // Show loading states
+                showLoading('Adding category...');
+                setButtonLoading(addBtn, true);
+
+                try {
+                    const response = await fetch('/api/create_category', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ name: categoryName })
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        showAlert(result.message, 'success');
+                        categoryForm.reset();
+                        stayOnCurrentTab();
+                    } else {
+                        showAlert(result.message, 'error');
+                    }
+                } catch (error) {
+                    showAlert('Failed to create category. Please try again.', 'error');
+                } finally {
+                    hideLoading();
+                    setButtonLoading(addBtn, false);
+                }
+            });
+        }
+
+        // Category Rename Functions
+        function startCategoryRename(oldName) {
+            console.log('startCategoryRename called with:', oldName);
+            // Find the category card and elements
+            const categoryCard = document.querySelector(`[data-category="${oldName}"]`);
+            console.log('Found category card:', categoryCard);
+            if (!categoryCard) return;
+
+            const titleElement = categoryCard.querySelector('.category-title');
+            const inputElement = categoryCard.querySelector('.category-rename-input');
+            const renameBtn = categoryCard.querySelector('.category-rename-btn');
+
+            if (!titleElement || !inputElement) return;
+
+            // Hide title, show input
+            titleElement.style.display = 'none';
+            inputElement.style.display = 'block';
+            inputElement.focus();
+            inputElement.select();
+
+            // Update button appearance
+            renameBtn.style.background = 'rgba(59, 130, 246, 0.2)';
+            renameBtn.style.borderColor = 'rgba(59, 130, 246, 0.3)';
+            renameBtn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i>';
+            renameBtn.setAttribute('data-rename-mode', 'true'); // Add state tracking
+
+            // Re-initialize lucide icons
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            // Note: Button click handling is now managed by event listeners
+            // The event listener will check if button shows check icon to determine action
+        }
+
+        function cancelCategoryRename(categoryName) {
+            // Find the category card and elements
+            const categoryCard = document.querySelector(`[data-category="${categoryName}"]`);
+            if (!categoryCard) return;
+
+            const titleElement = categoryCard.querySelector('.category-title');
+            const inputElement = categoryCard.querySelector('.category-rename-input');
+            const renameBtn = categoryCard.querySelector('.category-rename-btn');
+
+            if (!titleElement || !inputElement) return;
+
+            // Reset input to original value
+            inputElement.value = categoryName;
+
+            // Show title, hide input
+            titleElement.style.display = 'block';
+            inputElement.style.display = 'none';
+
+            // Reset button appearance
+            renameBtn.style.background = '';
+            renameBtn.style.borderColor = '';
+            renameBtn.innerHTML = '<i data-lucide="edit-2" class="w-4 h-4"></i>';
+            renameBtn.removeAttribute('data-rename-mode'); // Reset state
+
+            // Re-initialize lucide icons
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            // Note: Button click handling is managed by event listeners
+        }
+
+        function handleCategoryRename(event, oldName) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                confirmCategoryRename(oldName);
+            } else if (event.key === 'Escape') {
+                event.preventDefault();
+                cancelCategoryRename(oldName);
+            }
+        }
+
+        async function confirmCategoryRename(oldName) {
+            console.log('confirmCategoryRename called with:', oldName);
+            const categoryCard = document.querySelector(`[data-category="${oldName}"]`);
+            console.log('Found category card for confirm:', categoryCard);
+            if (!categoryCard) return;
+
+            const inputElement = categoryCard.querySelector('.category-rename-input');
+            if (!inputElement) return;
+
+            const newName = inputElement.value.trim();
+
+            // Validate new name
+            if (!newName) {
+                showAlert('Category name cannot be empty', 'error');
+                inputElement.focus();
+                return;
+            }
+
+            if (newName === oldName) {
+                cancelCategoryRename(oldName);
+                return;
+            }
+
+            // Check if name already exists
+            const existingCategories = Array.from(document.querySelectorAll('.modern-category-card'))
+                .map(card => card.dataset.category)
+                .filter(name => name !== oldName);
+
+            if (existingCategories.includes(newName)) {
+                showAlert('A category with this name already exists', 'error');
+                inputElement.focus();
+                inputElement.select();
+                return;
+            }
+
+            // Show loading
+            const renameBtn = categoryCard.querySelector('.category-rename-btn');
+            const originalContent = renameBtn.innerHTML;
+            renameBtn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>';
+            renameBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/rename_category', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        old_name: oldName,
+                        new_name: newName
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const message = result.updated_documents 
+                        ? `Category renamed successfully! Updated ${result.updated_documents} documents.`
+                        : 'Category renamed successfully!';
+                    
+                    showAlert(message, 'success');
+                    
+                    // Update the UI elements
+                    const titleElement = categoryCard.querySelector('.category-title');
+                    if (titleElement) {
+                        titleElement.textContent = newName;
+                    }
+                    
+                    // Update data attribute
+                    categoryCard.dataset.category = newName;
+                    
+                    // Update input value
+                    inputElement.value = newName;
+                    
+                    // Note: Delete button event listeners will automatically use updated data-category
+                    
+                    // Cancel rename mode
+                    cancelCategoryRename(newName);
+                    
+                    // Note: No need to refresh since we've updated the UI manually
+                } else {
+                    showAlert(result.message || 'Failed to rename category', 'error');
+                    cancelCategoryRename(oldName);
+                }
+            } catch (error) {
+                console.error('Error renaming category:', error);
+                showAlert('Failed to rename category. Please try again.', 'error');
+                cancelCategoryRename(oldName);
+            } finally {
+                renameBtn.innerHTML = originalContent;
+                renameBtn.disabled = false;
+                
+                // Re-initialize lucide icons
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+            }
+        }
+
+        // Initialize category event listeners using event delegation
+        function initializeCategoryEventListeners() {
+            console.log('Initializing category event listeners with delegation...');
+            
+            // Use event delegation for better reliability
+            const categoriesGrid = document.getElementById('categoriesGrid');
+            if (!categoriesGrid) {
+                console.error('Categories grid not found!');
+                return;
+            }
+            
+            // Single delegated event listener for all button clicks
+            categoriesGrid.addEventListener('click', (e) => {
+                console.log('Click detected on categories grid:', e.target);
+                
+                // Check if clicked element or its parent is a rename button
+                const renameBtn = e.target.closest('.category-rename-btn');
+                const deleteBtn = e.target.closest('.category-delete-btn');
+                
+                if (renameBtn) {
+                    console.log('Rename button clicked via delegation');
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const categoryCard = renameBtn.closest('.modern-category-card');
+                    console.log('Category card found:', categoryCard);
+                    
+                    if (!categoryCard) return;
+                    
+                    const currentCategoryName = categoryCard.getAttribute('data-category');
+                    console.log('Current category name:', currentCategoryName);
+                    
+                    // Check if we're in rename mode using data attribute
+                    const isRenameMode = renameBtn.hasAttribute('data-rename-mode');
+                    console.log('Is rename mode:', isRenameMode);
+                    
+                    if (isRenameMode) {
+                        console.log('Calling confirmCategoryRename for:', currentCategoryName);
+                        confirmCategoryRename(currentCategoryName);
+                    } else {
+                        console.log('Calling startCategoryRename for:', currentCategoryName);
+                        startCategoryRename(currentCategoryName);
+                    }
+                } else if (deleteBtn) {
+                    console.log('Delete button clicked via delegation');
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const categoryCard = deleteBtn.closest('.modern-category-card');
+                    if (!categoryCard) return;
+                    
+                    const currentCategoryName = categoryCard.getAttribute('data-category');
+                    deleteCategory(currentCategoryName);
+                }
+            });
+        }
+
+        // Delete functions
+        // Enhanced delete function with better confirmation
+        async function deleteCategory(categoryName) {
+            // Custom confirmation modal would be better, but using enhanced confirm for now
+            const docCount = document.querySelector(`[data-category="${categoryName}"]`)
+                ?.querySelector('.category-stat span')?.textContent || '0 documents';
+            
+            if (!confirm(`⚠️ Delete Category: "${categoryName}"\n\nThis will permanently delete:\n• The category\n• ${docCount}\n• All associated data\n\nThis action cannot be undone. Continue?`)) {
+                return;
+            }
+
+            // Find the category card for visual feedback
+            const categoryCard = document.querySelector(`[data-category="${categoryName}"]`);
+            
+            // Add deleting state
+            if (categoryCard) {
+                categoryCard.style.opacity = '0.5';
+                categoryCard.style.pointerEvents = 'none';
+                categoryCard.style.transform = 'scale(0.95)';
+            }
+
+            // Show loading states
+            showLoading('Deleting category...');
+
+            try {
+                const response = await fetch('/api/delete_category', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ category: categoryName })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Create enhanced success message
+                    const deletedDocs = result.deleted_documents || 0;
+                    const message = deletedDocs > 0 
+                        ? `✓ Category "${categoryName}" deleted successfully! Removed ${deletedDocs} documents.`
+                        : `✓ Category "${categoryName}" deleted successfully!`;
+                    
+                    // Animate removal
+                    if (categoryCard) {
+                        categoryCard.style.transform = 'scale(0.8)';
+                        categoryCard.style.opacity = '0';
+                        setTimeout(() => {
+                            categoryCard.remove();
+                        }, 300);
+                    }
+                    
+                    showAlert(message, 'success');
+                    setTimeout(() => {
+                        stayOnCurrentTab();
+                    }, 1000);
+                } else {
+                    // Restore card state on error
+                    if (categoryCard) {
+                        categoryCard.style.opacity = '';
+                        categoryCard.style.pointerEvents = '';
+                        categoryCard.style.transform = '';
+                    }
+                    showAlert(result.message || 'Failed to delete category', 'error');
+                }
+            } catch (error) {
+                // Restore card state on error
+                if (categoryCard) {
+                    categoryCard.style.opacity = '';
+                    categoryCard.style.pointerEvents = '';
+                    categoryCard.style.transform = '';
+                }
+                showAlert('Failed to delete category. Please try again.', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        async function deleteDocument(docId) {
+            if (!confirm('Are you sure you want to delete this document?')) {
+                return;
+            }
+
+            // Show loading states
+            showLoading('Deleting document...');
+
+            try {
+                const response = await fetch('/api/delete_document', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ doc_id: docId })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showAlert(result.message, 'success');
+                    stayOnCurrentTab();
+                } else {
+                    showAlert(result.message, 'error');
+                }
+            } catch (error) {
+                showAlert('Failed to delete document. Please try again.', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // Enhanced Alert system with toast notifications
+        function showAlert(message, type) {
+            // Try container first (for inline alerts)
+            const alertsContainer = document.getElementById('alerts');
+            
+            // If no container, create toast notification
+            if (!alertsContainer) {
+                createToastNotification(message, type);
+                return;
+            }
+
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            
+            // Add close button
+            const closeBtn = document.createElement('button');
+            closeBtn.innerHTML = '×';
+            closeBtn.style.cssText = `
+                position: absolute;
+                top: 0.5rem;
+                right: 0.75rem;
+                background: none;
+                border: none;
+                color: currentColor;
+                font-size: 1.5rem;
+                line-height: 1;
+                cursor: pointer;
+                opacity: 0.7;
+                transition: opacity 0.2s;
+            `;
+            closeBtn.onmouseover = () => closeBtn.style.opacity = '1';
+            closeBtn.onmouseout = () => closeBtn.style.opacity = '0.7';
+            closeBtn.onclick = () => {
+                alert.style.transform = 'translateX(-100%)';
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 300);
+            };
+
+            const messageSpan = document.createElement('span');
+            messageSpan.textContent = message;
+            messageSpan.style.paddingRight = '2rem';
+
+            alert.appendChild(messageSpan);
+            alert.appendChild(closeBtn);
+            alertsContainer.appendChild(alert);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (alert.parentNode) {
+                    alert.style.transform = 'translateX(-100%)';
+                    alert.style.opacity = '0';
+                    setTimeout(() => alert.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        function createToastNotification(message, type) {
+            // Create toast container if it doesn't exist
+            let toastContainer = document.getElementById('toast-container');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toast-container';
+                toastContainer.style.cssText = `
+                    position: fixed;
+                    top: 2rem;
+                    right: 2rem;
+                    z-index: 10000;
+                    max-width: 400px;
+                    pointer-events: none;
+                `;
+                document.body.appendChild(toastContainer);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type}`;
+            toast.style.cssText = `
+                margin-bottom: 0.75rem;
+                transform: translateX(100%);
+                pointer-events: auto;
+                min-width: 300px;
+            `;
+
+            const messageSpan = document.createElement('span');
+            messageSpan.textContent = message;
+
+            const closeBtn = document.createElement('button');
+            closeBtn.innerHTML = '×';
+            closeBtn.style.cssText = `
+                background: none;
+                border: none;
+                color: currentColor;
+                font-size: 1.5rem;
+                line-height: 1;
+                cursor: pointer;
+                opacity: 0.7;
+                transition: opacity 0.2s;
+                margin-left: auto;
+                padding-left: 1rem;
+            `;
+            closeBtn.onmouseover = () => closeBtn.style.opacity = '1';
+            closeBtn.onmouseout = () => closeBtn.style.opacity = '0.7';
+            closeBtn.onclick = () => removeToast(toast);
+
+            toast.appendChild(messageSpan);
+            toast.appendChild(closeBtn);
+            toastContainer.appendChild(toast);
+
+            // Animate in
+            setTimeout(() => {
+                toast.style.transform = 'translateX(0)';
+            }, 100);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => removeToast(toast), 5000);
+        }
+
+        function removeToast(toast) {
+            if (toast.parentNode) {
+                toast.style.transform = 'translateX(100%)';
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.remove();
+                    }
+                }, 300);
+            }
+        }
+
+        // New functions for the enhanced interface
+        async function refreshDocuments() {
+            try {
+                const response = await fetch('/api/documents');
+                const documents = await response.json();
+                
+                // Update document count
+                updateCounters();
+                showAlert('Documents refreshed successfully!', 'success');
+                
+                // You could update the document list here if needed
+                setTimeout(() => location.reload(), 1000);
+            } catch (error) {
+                showAlert('Failed to refresh documents', 'error');
+            }
+        }
+
+        async function viewDocument(docId) {
+            try {
+                const response = await fetch(`/api/documents/${docId}`);
+                const document = await response.json();
+                
+                if (document.success) {
+                    // Show document details modal or navigate to document view
+                    alert(`Document: ${document.data.filename}\nCategory: ${document.data.category}\nUploaded: ${document.data.upload_date}`);
+                } else {
+                    showAlert('Failed to load document details', 'error');
+                }
+            } catch (error) {
+                showAlert('Error loading document details', 'error');
+            }
+        }
+
+        // Clear auth cache function
+        function clearAuthCache() {
+            if (typeof (Storage) !== "undefined") {
+                sessionStorage.clear();
+                localStorage.clear();
+            }
+
+            if ('caches' in window) {
+                caches.keys().then(function(names) {
+                    for (let name of names) caches.delete(name);
+                });
+            }
+
+            window.history.pushState(null, null, window.location.href);
+            window.onpopstate = function () {
+                window.location.href = "/admin/login";
+            };
+        }
+
+        // Prevent back button navigation after logout
+        window.addEventListener('load', function () {
+            if (window.location.pathname === '/admin/login' || window.location.pathname.includes('login')) {
+                window.history.pushState(null, null, window.location.href);
+                window.onpopstate = function () {
+                    window.location.href = "/admin/login";
+                };
+            }
+        });
+
+        // Update counters
+        function updateCounters() {
+            // This would be updated via API calls in a real implementation
+            const totalCategories = {{ categories|length }};
+            const totalDocuments = {{ documents|length }};
+            
+            document.getElementById('sidebar-categories-count').textContent = totalCategories;
+            document.getElementById('sidebar-documents-count').textContent = totalDocuments;
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('overview');
+            updateCounters();
+            initializeCategoryEventListeners();
+            
+            // Initialize mobile menu functionality
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                
+                // Close mobile menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            }
+        });
+
+        // Clean up on page unload
+        window.addEventListener('beforeunload', () => {
+            stopStatusPolling();
+        });
+
+        // Start polling if there are existing processing items on page load
+        window.addEventListener('load', () => {
+            if (Object.keys(processingItems).length > 0) {
+                startStatusPolling();
+            }
+        });
+
+        // Loading state utilities
+        function showLoading(message = 'Loading...') {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const loadingMessage = document.getElementById('loadingMessage');
+            if (loadingOverlay && loadingMessage) {
+                loadingMessage.textContent = message;
+                loadingOverlay.classList.remove('hidden');
+                loadingOverlay.classList.add('flex');
+            }
+        }
+
+        function hideLoading() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            if (loadingOverlay) {
+                loadingOverlay.classList.add('hidden');
+                loadingOverlay.classList.remove('flex');
+            }
+        }
+
+        function setButtonLoading(button, isLoading) {
+            if (!button) return;
+            
+            if (isLoading) {
+                button.disabled = true;
+                button.classList.add('loading');
+                const originalText = button.textContent;
+                button.setAttribute('data-original-text', originalText);
+                button.innerHTML = '<span class="loading-spinner"></span> Processing...';
+            } else {
+                button.disabled = false;
+                button.classList.remove('loading');
+                const originalText = button.getAttribute('data-original-text');
+                if (originalText) {
+                    button.textContent = originalText;
+                    button.removeAttribute('data-original-text');
+                }
+            }
+        }
+    </script>
+    {% endif %}
+</body>
+</html>

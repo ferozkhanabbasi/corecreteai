@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Admin Panel - RAG System</title>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/devadmin.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% if not dev_logged_in %}
+        <!-- Login Form -->
+        <div class="header">
+            <h1>
+                <i data-lucide="terminal"></i>
+                Developer Admin Login
+            </h1>
+            <p>Advanced system administration and debugging panel</p>
+        </div>
+
+        <div class="login-form">
+            <h2>Developer Access</h2>
+            {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+            <form method="POST">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-full">Access Developer Panel</button>
+            </form>
+        </div>
+        {% else %}
+        <!-- Main Dashboard -->
+        <div class="header">
+            <h1>
+                <i data-lucide="terminal"></i>
+                Developer Admin Panel
+            </h1>
+            <p>Advanced system monitoring, debugging, and administration</p>
+            <div class="nav-buttons">
+                <a href="/" class="nav-btn">
+                    <i data-lucide="home"></i>
+                    Home
+                </a>
+                <a href="/admin" class="nav-btn">
+                    <i data-lucide="settings"></i>
+                    Admin
+                </a>
+                <a href="/devadmin/logout" class="nav-btn logout">
+                    <i data-lucide="log-out"></i>
+                    Logout
+                </a>
+            </div>
+        </div>
+
+        <div class="dev-content">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="live-indicator"></div>
+                    <div class="stat-number" id="totalSessions">{{ total_sessions }}</div>
+                    <div class="stat-label">Total Sessions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="live-indicator"></div>
+                    <div class="stat-number" id="totalMessages">{{ total_messages }}</div>
+                    <div class="stat-label">Total Messages</div>
+                </div>
+                <div class="stat-card">
+                    <div class="live-indicator"></div>
+                    <div class="stat-number" id="errorCount">{{ error_count }}</div>
+                    <div class="stat-label">Errors (24h)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="live-indicator"></div>
+                    <div class="stat-number" id="avgResponseTime">{{ avg_response_time }}ms</div>
+                    <div class="stat-label">Avg Response Time</div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="tabs">
+                <button class="tab active" data-tab="sessions">
+                    <i data-lucide="users"></i>
+                    Chat Sessions
+                </button>
+                <button class="tab" data-tab="logs">
+                    <i data-lucide="file-text"></i>
+                    System Logs
+                </button>
+                <button class="tab" data-tab="performance">
+                    <i data-lucide="activity"></i>
+                    Performance
+                </button>
+                <button class="tab" data-tab="debug">
+                    <i data-lucide="bug"></i>
+                    Debug Tools
+                </button>
+                <button class="tab" data-tab="manage">
+                    <i data-lucide="database"></i>
+                    Manage Data
+                </button>
+            </div>
+
+            <!-- Alerts Container -->
+            <div id="alerts"></div>
+
+            <!-- Sessions Tab -->
+            <div id="sessions" class="tab-content active">
+                <div class="card">
+                    <h3>
+                        <i data-lucide="message-circle"></i>
+                        Chat Sessions
+                    </h3>
+                    <div class="filter-controls">
+                        <button class="btn btn-small" onclick="refreshSessions()">
+                            <i data-lucide="refresh-cw"></i>
+                            Refresh Sessions
+                        </button>
+                    </div>
+                    <div class="sessions-grid" id="sessionsGrid">
+                        {% for session in sessions %}
+                        <div class="session-card">
+                            <div class="session-id">{{ session.session_id[:8] }}...</div>
+                            <div class="session-meta">
+                                <div class="session-time">{{ session.start_time[:19] }}</div>
+                                <div class="session-count">{{ session.message_count }} messages</div>
+                            </div>
+                            {% if session.category %}
+                            <div class="session-category">
+                                Category: {{ session.category }}
+                            </div>
+                            {% endif %}
+                            <button class="view-session-btn" onclick="viewSessionModal('{{ session.session_id }}')">
+                                View Chat
+                            </button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs Tab -->
+            <div id="logs" class="tab-content">
+                <div class="card">
+                    <h3>
+                        <i data-lucide="file-text"></i>
+                        System Logs
+                    </h3>
+                    <div class="filter-controls">
+                        <select id="logLevel" class="filter-input">
+                            <option value="">All Levels</option>
+                            <option value="ERROR">Errors</option>
+                            <option value="WARNING">Warnings</option>
+                            <option value="INFO">Info</option>
+                            <option value="DEBUG">Debug</option>
+                        </select>
+                        <input type="datetime-local" id="logDate" class="filter-input">
+                        <button class="btn btn-small" onclick="refreshLogs()">Refresh Logs</button>
+                        <button class="btn btn-danger btn-small" onclick="clearLogs()">Clear Logs</button>
+                    </div>
+                    <div class="log-container" id="logContainer">
+                        <!-- Logs will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Tab -->
+            <div id="performance" class="tab-content">
+                <div class="card">
+                    <h3>
+                        <i data-lucide="activity"></i>
+                        System Performance
+                    </h3>
+                    <div class="performance-grid">
+                        <div class="metric-card">
+                            <div class="live-indicator"></div>
+                            <div class="metric-value" id="cpuUsage">{{ cpu_usage }}%</div>
+                            <div class="metric-label">CPU Usage</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="live-indicator"></div>
+                            <div class="metric-value" id="memoryUsage">{{ memory_usage }}%</div>
+                            <div class="metric-label">Memory Usage</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="live-indicator"></div>
+                            <div class="metric-value" id="diskUsage">{{ disk_usage }}%</div>
+                            <div class="metric-label">Disk Usage</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">{{ vector_count }}</div>
+                            <div class="metric-label">Total Vectors</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">{{ avg_query_time }}ms</div>
+                            <div class="metric-label">Avg Query Time</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">{{ uptime }}</div>
+                            <div class="metric-label">Uptime</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Debug Tab -->
+            <div id="debug" class="tab-content">
+                <div class="card">
+                    <h3>
+                        <i data-lucide="bug"></i>
+                        Debug Tools
+                    </h3>
+                    <div class="debug-grid">
+                        <div class="debug-panel">
+                            <h4>Test RAG Query</h4>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="debugCategory" class="filter-input">
+                                    {% for category in categories %}
+                                    <option value="{{ category }}">{{ category }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Query</label>
+                                <input type="text" id="debugQuery" class="filter-input"
+                                    placeholder="Enter test query...">
+                            </div>
+                            <button class="btn btn-small" onclick="testQuery()">Test Query</button>
+                            <div id="debugResult" class="debug-result"></div>
+                        </div>
+
+                        <div class="debug-panel">
+                            <h4>System Information</h4>
+                            <div class="system-info">
+                                <div>Python Version: {{ python_version }}</div>
+                                <div>Flask Version: {{ flask_version }}</div>
+                                <div>OpenAI API: {{ openai_status }}</div>
+                                <div>FAISS Version: {{ faiss_version }}</div>
+                                <div>Total Categories: {{ categories|length }}</div>
+                                <div>Total Documents: {{ total_documents }}</div>
+                                <div>System Started: {{ system_start_time }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions-section">
+                        <h4>Quick Actions</h4>
+                        <div class="quick-actions">
+                            <button class="btn btn-small" onclick="reloadVectors()">Reload Vector Stores</button>
+                            <button class="btn btn-small" onclick="clearCache()">Clear Cache</button>
+                            <button class="btn btn-small" onclick="exportLogs()">Export Logs</button>
+                            <button class="btn btn-danger btn-small" onclick="resetSystem()">Reset System</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Data Tab -->
+            <div id="manage" class="tab-content">
+                <div class="card">
+                    <h3>
+                        <i data-lucide="database"></i>
+                        Data Management
+                    </h3>
+                    <div class="data-management">
+                        <!-- Categories Panel -->
+                        <div class="data-panel">
+                            <h4>Categories ({{ categories|length }})</h4>
+                            <div class="data-list">
+                                {% for category in categories %}
+                                <div class="data-item">
+                                    <span class="category-name">{{ category }}</span>
+                                    <div class="category-actions">
+                                        <span class="doc-count">
+                                            {{ documents|selectattr('category', 'equalto', category)|list|length }} docs
+                                        </span>
+                                        <button class="btn btn-danger btn-small"
+                                            onclick="deleteCategory('{{ category }}')">Delete</button>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="add-form">
+                                <h5>Add Category</h5>
+                                <div class="form-row">
+                                    <input type="text" id="newCategory" class="filter-input"
+                                        placeholder="Category name...">
+                                    <button class="btn btn-success btn-small" onclick="createCategory()">Add</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Documents Panel -->
+                        <div class="data-panel">
+                            <h4>Recent Documents</h4>
+                            <div class="data-list">
+                                {% for doc in documents[:10] %}
+                                <div class="document-item">
+                                    <div class="document-name">
+                                        {% if doc.file_type == 'video_transcript' %}
+                                        <i data-lucide="video" class="video-icon"></i>
+                                        {% endif %}
+                                        {{ doc.filename }}
+                                    </div>
+                                    <div class="document-meta">
+                                        Category: {{ doc.category }} | Chunks: {{ doc.chunk_count }} | {{
+                                        doc.upload_time[:10] }}
+                                        {% if doc.file_type == 'video_transcript' %}
+                                        | Video Transcript
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="add-form">
+                                <h5>Upload Document</h5>
+                                <form id="devUploadForm" class="form-column">
+                                    <select id="devUploadCategory" class="filter-input" required>
+                                        <option value="">Select Category...</option>
+                                        {% for category in categories %}
+                                        <option value="{{ category }}">{{ category }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <input type="file" id="devFileInput" class="filter-input"
+                                        accept=".pdf,.docx,.xlsx,.csv,.mp4,.avi,.mov,.wmv,.mkv" required>
+                                    <button type="submit" class="btn btn-success btn-small">Upload & Process</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Session Modal -->
+        <div id="sessionModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Session Chat</h3>
+                    <button class="close-btn" onclick="closeSessionModal()">&times;</button>
+                </div>
+                <div id="sessionDetails">
+                    <!-- Session details will be loaded here -->
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/devadmin.js') }}"></script>
+</body>
+
+</html>

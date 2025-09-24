@@ -1,0 +1,12 @@
+Flask
+langchain
+openai
+faiss-cpu
+pandas
+numpy=
+python-docx
+PyPDF2
+openpyxl
+Werkzeug
+Jinja2
+python-dotenv

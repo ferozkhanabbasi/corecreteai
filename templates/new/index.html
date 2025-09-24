@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corecrete AI - Manufacturing Floor Assistant</title>
+    <meta name="description" content="Advanced AI-powered manufacturing floor assistant with voice AI, image generation, and comprehensive document management for industrial operations.">
+    
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-container">
+                    <!-- Corecrete AI Logo -->
+                    <div class="logo-left">
+                        <img src="{{ url_for('static', filename='images/c.png') }}" alt="Corecrete AI" class="logo-img" />
+                    </div>
+
+                    <!-- Right side: Laticrete Logo and Admin Panel Button -->
+                    <div class="right-side-container">
+                        <!-- Laticrete Logo -->
+                        <div class="logo-right">
+                            <img src="{{ url_for('static', filename='images/l.png') }}" alt="Laticrete" class="logo-img" />
+                        </div>
+                        
+                        <!-- Admin Panel Button -->
+                        <div class="admin-link-container">
+                            <a href="/admin" class="btn btn-secondary btn-sm">
+                                <i data-lucide="settings" class="icon-sm"></i>
+                                Admin Panel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Next-Generation Manufacturing Floor Assistant
+                </h1>
+                <p class="hero-subtitle">
+                    Empower your operations with AI-driven insights, voice assistance, and intelligent document management. 
+                    Reduce downtime, optimize processes, and enhance safety across your manufacturing floor.
+                </p>
+                <a href="/chat" class="btn btn-secondary btn-lg">
+                    <i data-lucide="message-circle" class="icon-md"></i>
+                    Start AI Assistant
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Features Highlight -->
+    <section id="new-features" class="new-features">
+        <div class="container">
+            <div class="new-features-content">
+                <h2>Latest AI-Powered Features</h2>
+                <p class="section-subtitle">
+                    Experience the future of manufacturing assistance with our cutting-edge AI capabilities
+                </p>
+            </div>
+            <div class="new-features-grid">
+                <div class="new-feature-card">
+                    <div class="new-feature-icon">
+                        <i data-lucide="mic" class="icon-lg"></i>
+                    </div>
+                    <h3 class="new-feature-title">Voice AI Agent</h3>
+                    <p class="new-feature-description">
+                        Hands-free, real-time conversations on the shop floor with speech-to-text and text-to-speech capabilities. Perfect for operators wearing gloves or working in high-noise environments.
+                    </p>
+                </div>
+                
+                <div class="new-feature-card">
+                    <div class="new-feature-icon">
+                        <i data-lucide="image" class="icon-lg"></i>
+                    </div>
+                    <h3 class="new-feature-title">AI Image Generation</h3>
+                    <p class="new-feature-description">
+                        Generate training visuals, workflow diagrams, and equipment part illustrations instantly from natural language prompts. Accelerate training and equipment identification.
+                    </p>
+                </div>
+                
+                <div class="new-feature-card">
+                    <div class="new-feature-icon">
+                        <i data-lucide="layers" class="icon-lg"></i>
+                    </div>
+                    <h3 class="new-feature-title">Category-Based AI Chat</h3>
+                    <p class="new-feature-description">
+                        Choose from Production Optimization, Quality Control, Equipment Support, or Compliance categories for laser-focused, context-aware responses with reduced noise.
+                    </p>
+                </div>
+                
+                <div class="new-feature-card">
+                    <div class="new-feature-icon">
+                        <i data-lucide="shield-check" class="icon-lg"></i>
+                    </div>
+                    <h3 class="new-feature-title">Advanced Admin Panel</h3>
+                    <p class="new-feature-description">
+                        Role-based access controls, comprehensive usage analytics, and version control for document updates. Complete visibility and control over your AI assistant.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Comprehensive Manufacturing Intelligence</h2>
+            <p class="section-subtitle">
+                Everything you need to optimize your manufacturing operations in one intelligent platform
+            </p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="trending-up" class="icon-lg"></i>
+                    </div>
+                    <h3 class="feature-title">Production Optimization</h3>
+                    <p class="feature-description">
+                        AI-driven efficiency recommendations, predictive bottleneck analysis, and step-by-step process optimization guidance to maximize throughput and minimize waste.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="check-circle" class="icon-lg"></i>
+                    </div>
+                    <h3 class="feature-title">Quality Control</h3>
+                    <p class="feature-description">
+                        Rapid access to QC standards, AI-assisted defect detection workflows, and automated documentation for audit readiness and compliance management.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="wrench" class="icon-lg"></i>
+                    </div>
+                    <h3 class="feature-title">Equipment Support</h3>
+                    <p class="feature-description">
+                        Predictive maintenance scheduling, image/video-based fault diagnostics, and instant retrieval of troubleshooting procedures from comprehensive manuals.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="clipboard-check" class="icon-lg"></i>
+                    </div>
+                    <h3 class="feature-title">Compliance Management</h3>
+                    <p class="feature-description">
+                        AI-powered interpretation of safety regulations, dynamic compliance checklists, and real-time alerts for regulatory updates and requirements.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="file-text" class="icon-lg"></i>
+                    </div>
+                    <h3 class="feature-title">Document Intelligence</h3>
+                    <p class="feature-description">
+                        Advanced RAG system with multi-format support (PDF, Excel, video transcripts, images) and real-time updates for always current information access.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="bar-chart-3" class="icon-lg"></i>
+                    </div>
+                    <h3 class="feature-title">Analytics & Insights</h3>
+                    <p class="feature-description">
+                        Comprehensive usage analytics, query tracking, and performance insights to continuously improve operations and identify optimization opportunities.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section class="technology">
+        <div class="container">
+            <h2 class="section-title">Enterprise-Grade AI Infrastructure</h2>
+            <p class="section-subtitle">
+                Built on proven AI foundations with enterprise security, scalability, and reliability at its core
+            </p>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i data-lucide="brain" class="icon-md"></i>
+                    </div>
+                    <div class="tech-content">
+                        <h4>Advanced Language Models</h4>
+                        <p>State-of-the-art natural language understanding for superior comprehension and contextual responses</p>
+                    </div>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i data-lucide="search" class="icon-md"></i>
+                    </div>
+                    <div class="tech-content">
+                        <h4>Intelligent Document Search</h4>
+                        <p>Advanced semantic search capabilities for precise information retrieval from your knowledge base</p>
+                    </div>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i data-lucide="mic" class="icon-md"></i>
+                    </div>
+                    <div class="tech-content">
+                        <h4>Voice Processing</h4>
+                        <p>Professional-grade speech recognition and synthesis with multi-language support</p>
+                    </div>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i data-lucide="image" class="icon-md"></i>
+                    </div>
+                    <div class="tech-content">
+                        <h4>Visual Content Generation</h4>
+                        <p>AI-powered creation of training materials and technical diagrams from simple text descriptions</p>
+                    </div>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i data-lucide="smartphone" class="icon-md"></i>
+                    </div>
+                    <div class="tech-content">
+                        <h4>Cross-Platform Access</h4>
+                        <p>Seamless experience across desktop and mobile devices with responsive design</p>
+                    </div>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i data-lucide="shield" class="icon-md"></i>
+                    </div>
+                    <div class="tech-content">
+                        <h4>Enterprise Security</h4>
+                        <p>Military-grade encryption and role-based access controls to protect sensitive information</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="{{ url_for('static', filename='images/c.png') }}" alt="Corecrete AI Logo" class="footer-logo">
+                        <span class="footer-brand-name">Corecrete AI</span>
+                    </div>
+                    <p>Advanced AI-powered manufacturing floor assistant designed to reduce downtime, optimize processes, and enhance safety across manufacturing operations.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Solutions</h3>
+                    <a href="#features">Production Optimization</a>
+                    <a href="#features">Quality Control</a>
+                    <a href="#features">Equipment Support</a>
+                    <a href="#features">Compliance Management</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Features</h3>
+                    <a href="#new-features">Voice AI Agent</a>
+                    <a href="#new-features">AI Image Generation</a>
+                    <a href="#new-features">Category-Based Chat</a>
+                    <a href="#new-features">Advanced Analytics</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <a href="/admin">Admin Panel</a>
+                    <a href="#contact">Contact Support</a>
+                    <a href="#docs">Documentation</a>
+                    <a href="#training">Training Resources</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Corecrete AI. All rights reserved. Independently developed AI-powered manufacturing floor assistant.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+</body>
+
+</html>

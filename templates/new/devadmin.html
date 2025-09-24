@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corecrete AI - Developer Console</title>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Modern CSS Reset */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100vh;
+        }
+
+        /* Premium color scheme */
+        :root {
+            --primary-50: #eff6ff;
+            --primary-100: #dbeafe;
+            --primary-500: #3b82f6;
+            --primary-600: #2563eb;
+            --primary-700: #1d4ed8;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --success-500: #10b981;
+            --warning-500: #f59e0b;
+            --error-500: #ef4444;
+            --dark-bg: rgba(15, 23, 42, 0.95);
+            --dark-card: rgba(30, 41, 59, 0.95);
+            --dark-border: rgba(71, 85, 105, 0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            color: white;
+        }
+
+        /* Header */
+        .header {
+            background: var(--dark-card);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--dark-border);
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .header-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .header-icon svg {
+            width: 2rem;
+            height: 2rem;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            color: var(--gray-300);
+            font-size: 1.1rem;
+        }
+
+        .nav-buttons {
+            position: absolute;
+            top: 1.5rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .nav-buttons.left {
+            left: 1.5rem;
+        }
+
+        .nav-buttons.right {
+            right: 1.5rem;
+        }
+
+        .nav-btn {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(59, 130, 246, 0.3);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .nav-btn.logout {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .nav-btn.logout:hover {
+            background: rgba(239, 68, 68, 0.3);
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.2);
+        }
+
+        /* Login Form */
+        .login-form {
+            max-width: 400px;
+            margin: 3rem auto;
+            background: var(--dark-card);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--dark-border);
+        }
+
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--gray-300);
+            font-size: 0.875rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--dark-border);
+            border-radius: 0.5rem;
+            font-size: 0.9375rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: rgba(15, 23, 42, 0.5);
+            color: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: var(--gray-500);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-600);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-700);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--gray-600);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-700);
+        }
+
+        .btn-danger {
+            background: var(--error-500);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-success {
+            background: var(--success-500);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.8125rem;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fecaca;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--dark-card);
+            backdrop-filter: blur(10px);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--dark-border);
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-500), var(--success-500));
+        }
+
+        .live-indicator {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 8px;
+            height: 8px;
+            background: var(--success-500);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+            font-weight: 500;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: var(--dark-card);
+            border-radius: 0.75rem;
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            gap: 0.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--dark-border);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            overflow-x: auto;
+        }
+
+        .tab {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--gray-400);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .tab:hover:not(.active) {
+            background: rgba(59, 130, 246, 0.1);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--dark-card);
+            backdrop-filter: blur(10px);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+            border: 1px solid var(--dark-border);
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3 {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Sessions Grid */
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .session-card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--dark-border);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            transition: all 0.2s;
+        }
+
+        .session-card:hover {
+            background: rgba(15, 23, 42, 0.8);
+            border-color: var(--primary-500);
+            transform: translateY(-1px);
+        }
+
+        .session-id {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary-400);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .session-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.75rem 0;
+            font-size: 0.8125rem;
+            color: var(--gray-400);
+        }
+
+        .session-category {
+            color: var(--gray-300);
+            font-size: 0.8125rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .view-session-btn {
+            width: 100%;
+            padding: 0.5rem;
+            background: var(--primary-600);
+            color: white;
+            border: none;
+            border-radius: 0.375rem;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .view-session-btn:hover {
+            background: var(--primary-700);
+        }
+
+        /* Logs Container */
+        .logs-container {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--dark-border);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            height: 400px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8125rem;
+            color: var(--gray-300);
+        }
+
+        .log-entry {
+            padding: 0.25rem 0;
+            border-bottom: 1px solid rgba(71, 85, 105, 0.2);
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .log-timestamp {
+            color: var(--gray-500);
+        }
+
+        .log-level-error {
+            color: #fca5a5;
+        }
+
+        .log-level-warning {
+            color: #fcd34d;
+        }
+
+        .log-level-info {
+            color: #93c5fd;
+        }
+
+        /* Data Panels */
+        .data-panels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .data-panel {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--dark-border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .data-panel h4 {
+            color: white;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .data-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .category-item,
+        .document-item {
+            padding: 0.75rem;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 0.375rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .category-item:hover,
+        .document-item:hover {
+            border-color: var(--primary-500);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .category-name,
+        .document-name {
+            color: white;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category-meta,
+        .document-meta {
+            font-size: 0.8125rem;
+            color: var(--gray-400);
+        }
+
+        .video-icon {
+            color: var(--error-500);
+        }
+
+        /* Forms */
+        .add-form {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--dark-border);
+        }
+
+        .add-form h5 {
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 0.75rem;
+            align-items: end;
+        }
+
+        .form-column {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .filter-input {
+            padding: 0.5rem;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--dark-border);
+            border-radius: 0.375rem;
+            color: white;
+            font-size: 0.875rem;
+        }
+
+        .filter-input:focus {
+            outline: none;
+            border-color: var(--primary-500);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--dark-card);
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 0.75rem;
+            width: 80%;
+            max-width: 800px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--dark-border);
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--dark-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--gray-400);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover {
+            color: white;
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        /* Filter Controls */
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Performance Metrics */
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .metric-card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--dark-border);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-label {
+            font-size: 0.8125rem;
+            color: var(--gray-400);
+        }
+
+        /* Debug Tools */
+        .debug-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .debug-action {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--dark-border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+
+        .debug-action h4 {
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .debug-action p {
+            color: var(--gray-400);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 1.5rem;
+            }
+
+            .nav-buttons {
+                position: static;
+                justify-content: center;
+                margin-top: 1rem;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                text-align: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sessions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .data-panels {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        {% if not dev_logged_in %}
+        <!-- Login Form -->
+        <div class="header">
+            <div class="nav-buttons left">
+                <a href="/" class="nav-btn">
+                    <i data-lucide="arrow-left"></i>
+                    <span>Back to Home</span>
+                </a>
+            </div>
+
+            <div class="header-content">
+                <div class="header-icon">
+                    <i data-lucide="terminal"></i>
+                </div>
+                <h1>Developer Console</h1>
+                <p>Advanced system administration and debugging panel</p>
+            </div>
+        </div>
+
+        <div class="login-form">
+            <h2>Developer Access</h2>
+            {% if error %}
+            <div class="alert alert-error">
+                <i data-lucide="alert-circle"></i>
+                {{ error }}
+            </div>
+            {% endif %}
+            <form method="POST">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i data-lucide="log-in"></i>
+                    Access Developer Panel
+                </button>
+            </form>
+        </div>
+        {% else %}
+        <!-- Main Dashboard -->
+        <div class="header">
+            <div class="nav-buttons left">
+                <a href="/" class="nav-btn">
+                    <i data-lucide="home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="/admin" class="nav-btn">
+                    <i data-lucide="settings"></i>
+                    <span>Admin</span>
+                </a>
+            </div>
+
+            <div class="header-content">
+                <div class="header-icon">
+                    <i data-lucide="terminal"></i>
+                </div>
+                <h1>Developer Console</h1>
+                <p>System monitoring, debugging, and administration</p>
+            </div>
+
+            <div class="nav-buttons right">
+                <a href="/devadmin/logout" class="nav-btn logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="live-indicator"></div>
+                <div class="stat-number" id="totalSessions">{{ total_sessions }}</div>
+                <div class="stat-label">Total Sessions</div>
+            </div>
+            <div class="stat-card">
+                <div class="live-indicator"></div>
+                <div class="stat-number" id="totalMessages">{{ total_messages }}</div>
+                <div class="stat-label">Total Messages</div>
+            </div>
+            <div class="stat-card">
+                <div class="live-indicator"></div>
+                <div class="stat-number" id="errorCount">{{ error_count }}</div>
+                <div class="stat-label">Errors (24h)</div>
+            </div>
+            <div class="stat-card">
+                <div class="live-indicator"></div>
+                <div class="stat-number" id="avgResponseTime">{{ avg_response_time }}ms</div>
+                <div class="stat-label">Avg Response Time</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="sessions" onclick="showTab('sessions')">
+                <i data-lucide="users"></i>
+                <span>Chat Sessions</span>
+            </button>
+            <button class="tab" data-tab="logs" onclick="showTab('logs')">
+                <i data-lucide="file-text"></i>
+                <span>System Logs</span>
+            </button>
+            <button class="tab" data-tab="performance" onclick="showTab('performance')">
+                <i data-lucide="activity"></i>
+                <span>Performance</span>
+            </button>
+            <button class="tab" data-tab="debug" onclick="showTab('debug')">
+                <i data-lucide="bug"></i>
+                <span>Debug Tools</span>
+            </button>
+            <button class="tab" data-tab="manage" onclick="showTab('manage')">
+                <i data-lucide="database"></i>
+                <span>Manage Data</span>
+            </button>
+        </div>
+
+        <!-- Alerts Container -->
+        <div id="alerts"></div>
+
+        <!-- Sessions Tab -->
+        <div id="sessions" class="tab-content active">
+            <div class="card">
+                <h3>
+                    <i data-lucide="message-circle"></i>
+                    Chat Sessions
+                </h3>
+                <div class="filter-controls">
+                    <button class="btn btn-primary btn-small" onclick="refreshSessions()">
+                        <i data-lucide="refresh-cw"></i>
+                        Refresh Sessions
+                    </button>
+                </div>
+                <div class="sessions-grid" id="sessionsGrid">
+                    {% for session in sessions %}
+                    <div class="session-card">
+                        <div class="session-id">{{ session.session_id[:8] }}...</div>
+                        <div class="session-meta">
+                            <div class="session-time">{{ session.start_time[:19] }}</div>
+                            <div class="session-count">{{ session.message_count }} messages</div>
+                        </div>
+                        {% if session.category %}
+                        <div class="session-category">
+                            Category: {{ session.category }}
+                        </div>
+                        {% endif %}
+                        <button class="view-session-btn" onclick="viewSessionModal('{{ session.session_id }}')">
+                            View Chat
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs Tab -->
+        <div id="logs" class="tab-content">
+            <div class="card">
+                <h3>
+                    <i data-lucide="scroll"></i>
+                    System Logs
+                </h3>
+                <div class="filter-controls">
+                    <button class="btn btn-primary btn-small" onclick="refreshLogs()">
+                        <i data-lucide="refresh-cw"></i>
+                        Refresh Logs
+                    </button>
+                    <button class="btn btn-secondary btn-small" onclick="clearLogs()">
+                        <i data-lucide="trash-2"></i>
+                        Clear Logs
+                    </button>
+                </div>
+                <div class="logs-container" id="logsContainer">
+                    {% for log in logs %}
+                    <div class="log-entry">
+                        <span class="log-timestamp">{{ log.timestamp }}</span>
+                        <span class="log-level-{{ log.level.lower() }}">{{ log.level }}</span>
+                        <span>{{ log.message }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Tab -->
+        <div id="performance" class="tab-content">
+            <div class="card">
+                <h3>
+                    <i data-lucide="activity"></i>
+                    Performance Metrics
+                </h3>
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">{{ performance.cpu_usage if performance else 'N/A' }}%</div>
+                        <div class="metric-label">CPU Usage</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">{{ performance.memory_usage if performance else 'N/A' }}%</div>
+                        <div class="metric-label">Memory Usage</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">{{ performance.disk_usage if performance else 'N/A' }}%</div>
+                        <div class="metric-label">Disk Usage</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">{{ performance.active_connections if performance else 'N/A' }}</div>
+                        <div class="metric-label">Active Connections</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Debug Tools Tab -->
+        <div id="debug" class="tab-content">
+            <div class="card">
+                <h3>
+                    <i data-lucide="bug"></i>
+                    Debug Tools
+                </h3>
+                <div class="debug-actions">
+                    <div class="debug-action">
+                        <h4>System Health Check</h4>
+                        <p>Run comprehensive system diagnostics</p>
+                        <button class="btn btn-primary btn-small" onclick="runHealthCheck()">
+                            <i data-lucide="heart-pulse"></i>
+                            Run Check
+                        </button>
+                    </div>
+                    <div class="debug-action">
+                        <h4>Clear All Caches</h4>
+                        <p>Clear all system caches and temporary files</p>
+                        <button class="btn btn-warning btn-small" onclick="clearAllCaches()">
+                            <i data-lucide="trash"></i>
+                            Clear Cache
+                        </button>
+                    </div>
+                    <div class="debug-action">
+                        <h4>Rebuild Indexes</h4>
+                        <p>Rebuild all FAISS vector indexes</p>
+                        <button class="btn btn-secondary btn-small" onclick="rebuildIndexes()">
+                            <i data-lucide="database"></i>
+                            Rebuild
+                        </button>
+                    </div>
+                    <div class="debug-action">
+                        <h4>Export System State</h4>
+                        <p>Export current system configuration and data</p>
+                        <button class="btn btn-success btn-small" onclick="exportSystemState()">
+                            <i data-lucide="download"></i>
+                            Export
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manage Data Tab -->
+        <div id="manage" class="tab-content">
+            <div class="card">
+                <h3>
+                    <i data-lucide="database"></i>
+                    Data Management
+                </h3>
+                <div class="data-panels">
+                    <!-- Categories Panel -->
+                    <div class="data-panel">
+                        <h4>
+                            <i data-lucide="tags"></i>
+                            Categories
+                        </h4>
+                        <div class="data-list">
+                            {% for category in categories %}
+                            <div class="category-item">
+                                <div class="category-name">{{ category }}</div>
+                                <div class="category-meta">{{ category_counts.get(category, 0) }} documents</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="add-form">
+                            <h5>Add Category</h5>
+                            <div class="form-row">
+                                <input type="text" id="newCategoryInput" class="filter-input" placeholder="Category name...">
+                                <button class="btn btn-success btn-small" onclick="createCategory()">
+                                    <i data-lucide="plus"></i>
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Documents Panel -->
+                    <div class="data-panel">
+                        <h4>
+                            <i data-lucide="file-text"></i>
+                            Recent Documents
+                        </h4>
+                        <div class="data-list">
+                            {% for doc in documents[:10] %}
+                            <div class="document-item">
+                                <div class="document-name">
+                                    {% if doc.file_type == 'video_transcript' %}
+                                    <i data-lucide="video" class="video-icon"></i>
+                                    {% endif %}
+                                    {{ doc.filename }}
+                                </div>
+                                <div class="document-meta">
+                                    Category: {{ doc.category }} | Chunks: {{ doc.chunk_count }} | {{ doc.upload_time[:10] }}
+                                    {% if doc.file_type == 'video_transcript' %}
+                                    | Video Transcript
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="add-form">
+                            <h5>Upload Document</h5>
+                            <form id="devUploadForm" class="form-column">
+                                <select id="devUploadCategory" class="filter-input" required>
+                                    <option value="">Select Category...</option>
+                                    {% for category in categories %}
+                                    <option value="{{ category }}">{{ category }}</option>
+                                    {% endfor %}
+                                </select>
+                                <input type="file" id="devFileInput" class="filter-input"
+                                    accept=".pdf,.docx,.xlsx,.csv,.mp4,.avi,.mov,.wmv,.mkv" required>
+                                <button type="submit" class="btn btn-success btn-small">
+                                    <i data-lucide="upload"></i>
+                                    Upload & Process
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Session Modal -->
+        <div id="sessionModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Session Chat</h3>
+                    <button class="close-btn" onclick="closeSessionModal()">&times;</button>
+                </div>
+                <div id="sessionDetails">
+                    <!-- Session details will be loaded here -->
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+            
+            // Setup auto-refresh for stats
+            setInterval(refreshStats, 30000);
+            
+            // Setup form handlers
+            setupFormHandlers();
+        });
+
+        // Tab management
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Activate selected tab
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+        }
+
+        // Session management
+        function refreshSessions() {
+            showAlert('Refreshing sessions...', 'info');
+            location.reload();
+        }
+
+        function viewSessionModal(sessionId) {
+            const modal = document.getElementById('sessionModal');
+            modal.style.display = 'block';
+            
+            // Load session details (would be implemented with actual API call)
+            document.getElementById('sessionDetails').innerHTML = `
+                <div style="padding: 2rem;">
+                    <p style="color: var(--gray-300);">Loading session ${sessionId}...</p>
+                </div>
+            `;
+        }
+
+        function closeSessionModal() {
+            document.getElementById('sessionModal').style.display = 'none';
+        }
+
+        // Log management
+        function refreshLogs() {
+            showAlert('Refreshing logs...', 'info');
+            // Implementation would go here
+        }
+
+        function clearLogs() {
+            if (confirm('Are you sure you want to clear all logs?')) {
+                showAlert('Clearing logs...', 'warning');
+                // Implementation would go here
+            }
+        }
+
+        // Debug functions
+        function runHealthCheck() {
+            showAlert('Running health check...', 'info');
+            // Implementation would go here
+        }
+
+        function clearAllCaches() {
+            if (confirm('Are you sure you want to clear all caches?')) {
+                showAlert('Clearing caches...', 'warning');
+                // Implementation would go here
+            }
+        }
+
+        function rebuildIndexes() {
+            if (confirm('Are you sure you want to rebuild all indexes? This may take several minutes.')) {
+                showAlert('Rebuilding indexes...', 'info');
+                // Implementation would go here
+            }
+        }
+
+        function exportSystemState() {
+            showAlert('Exporting system state...', 'info');
+            // Implementation would go here
+        }
+
+        // Data management
+        function createCategory() {
+            const input = document.getElementById('newCategoryInput');
+            const categoryName = input.value.trim();
+            
+            if (!categoryName) {
+                showAlert('Please enter a category name', 'error');
+                return;
+            }
+            
+            showAlert(`Creating category: ${categoryName}`, 'info');
+            input.value = '';
+            // Implementation would go here
+        }
+
+        // Form handlers
+        function setupFormHandlers() {
+            const uploadForm = document.getElementById('devUploadForm');
+            if (uploadForm) {
+                uploadForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const category = document.getElementById('devUploadCategory').value;
+                    const file = document.getElementById('devFileInput').files[0];
+                    
+                    if (!category || !file) {
+                        showAlert('Please select category and file', 'error');
+                        return;
+                    }
+                    
+                    showAlert(`Uploading ${file.name}...`, 'info');
+                    // Implementation would go here
+                });
+            }
+        }
+
+        // Stats refresh
+        function refreshStats() {
+            // Update live stats (would be implemented with actual API calls)
+            const totalSessions = document.getElementById('totalSessions');
+            const totalMessages = document.getElementById('totalMessages');
+            const errorCount = document.getElementById('errorCount');
+            const avgResponseTime = document.getElementById('avgResponseTime');
+            
+            // Simulate updates for demo
+            if (Math.random() > 0.7) {
+                totalSessions.textContent = parseInt(totalSessions.textContent) + Math.floor(Math.random() * 3);
+                totalMessages.textContent = parseInt(totalMessages.textContent) + Math.floor(Math.random() * 10);
+            }
+        }
+
+        // Alert system
+        function showAlert(message, type = 'success') {
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `
+                <i data-lucide="${getAlertIcon(type)}"></i>
+                ${message}
+            `;
+            alert.style.cssText = `
+                position: fixed;
+                top: 2rem;
+                right: 2rem;
+                z-index: 1000;
+                max-width: 400px;
+                animation: slideIn 0.3s ease-out;
+            `;
+
+            document.body.appendChild(alert);
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            setTimeout(() => {
+                alert.style.animation = 'slideOut 0.3s ease-in';
+                setTimeout(() => {
+                    if (alert.parentNode) {
+                        alert.remove();
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        function getAlertIcon(type) {
+            const icons = {
+                success: 'check-circle',
+                warning: 'alert-triangle',
+                error: 'alert-circle',
+                info: 'info'
+            };
+            return icons[type] || 'info';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('sessionModal');
+            if (event.target === modal) {
+                closeSessionModal();
+            }
+        }
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        console.log('Modern developer console loaded');
+    </script>
+</body>
+
+</html>

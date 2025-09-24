@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corecrete AI - Manufacturing Floor Assistant</title>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        /* Landing page styles */
+        .min-h-screen {
+            min-height: 100vh;
+        }
+
+        .bg-gradient-to-br {
+            background: linear-gradient(to bottom right, #0f172a, #1e3a8a, #0f172a);
+        }
+
+        .bg-grid-pattern {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .absolute {
+            position: absolute;
+        }
+
+        .inset-0 {
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .opacity-10 {
+            opacity: 0.1;
+        }
+
+        .overflow-hidden {
+            overflow: hidden;
+        }
+
+        .max-w-7xl {
+            max-width: 80rem;
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .pt-16 {
+            padding-top: 4rem;
+        }
+
+        .pb-24 {
+            padding-bottom: 6rem;
+        }
+
+        .mb-16 {
+            margin-bottom: 4rem;
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Header styles */
+        .header-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 0 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo-left {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #101F2C;
+            backdrop-filter: blur(4px);
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-right {
+            width: 13rem;
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border-radius: 0.5rem;
+            padding: 0rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-img {
+            height: 7rem;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .main-title {
+            width: 100%;
+            text-align: center;
+            padding: 0 15rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            line-height: 1.25;
+        }
+
+        /* Button styles */
+        .get-started-btn {
+            background-color: #2563eb;
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .get-started-btn:hover {
+            background-color: #1d4ed8;
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-link {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .admin-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(44, 62, 80, 0.3);
+        }
+
+        /* Card styles */
+        .card {
+            background-color: rgba(30, 41, 59, 0.5);
+            border: 1px solid #334155;
+            backdrop-filter: blur(4px);
+            margin-bottom: 4rem;
+            border-radius: 0.5rem;
+            padding: 2rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+            font-size: 1.125rem;
+            line-height: 1.625;
+        }
+
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .feature-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.5rem;
+            background-color: rgba(37, 99, 235, 0.2);
+            flex-shrink: 0;
+        }
+
+        .feature-icon-large {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background-color: rgba(37, 99, 235, 0.2);
+            margin: 0 auto 1rem auto;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-desc {
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+
+        .text-blue-300 {
+            color: #93c5fd;
+        }
+
+        .text-blue-400 {
+            color: #60a5fa;
+        }
+
+        .check-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .check-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .check-icon {
+            width: 1rem;
+            height: 1rem;
+            color: #4ade80;
+            margin-right: 0.5rem;
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        .highlight-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: rgba(37, 99, 235, 0.1);
+            border-radius: 0.75rem;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .highlight-box p {
+            color: white;
+            line-height: 1.625;
+            margin-bottom: 0;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            .main-title {
+                padding: 0 12rem;
+                font-size: 1.25rem;
+            }
+
+            .logo-right {
+                width: 10rem;
+            }
+
+            .logo-img {
+                height: 5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0 0.5rem;
+                align-items: center;
+            }
+
+            .logo-left,
+            .logo-right {
+                position: static;
+                transform: none;
+                margin-bottom: 0.5rem;
+            }
+
+            .logo-left {
+                order: 1;
+            }
+
+            .main-title {
+                order: 2;
+                padding: 0 1rem;
+                font-size: 1.125rem;
+                margin: 0.5rem 0;
+            }
+
+            .logo-right {
+                order: 3;
+                width: 8rem;
+            }
+
+            .logo-img {
+                height: 3rem;
+            }
+
+            .get-started-btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .grid-3,
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 1rem;
+                padding: 0 0.5rem;
+            }
+
+            .logo-right {
+                width: 6rem;
+            }
+
+            .logo-img {
+                height: 2.5rem;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
+            .pt-16 {
+                padding-top: 2rem;
+            }
+
+            .pb-24 {
+                padding-bottom: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="min-h-screen bg-gradient-to-br">
+        <div class="relative overflow-hidden">
+            <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
+            <div class="relative max-w-7xl mx-auto px-4 pt-16 pb-24">
+
+                <!-- Admin Link -->
+
+                <!-- Header -->
+                <div class="text-center mb-16">
+                    <div class="header-container">
+                        <!-- Corecrete AI Logo -->
+                        <div class="logo-left">
+                            <img src="static/images/c.png" alt="Corecrete AI" class="logo-img" />
+                        </div>
+
+                        <!-- Main Title -->
+                        <div class="main-title">
+                            MANUFACTURING FLOOR AI ASSISTANT
+                        </div>
+
+                        <!-- Laticrete Logo -->
+                        <div class="logo-right">
+                            <img src="static/images/l.png" alt="Laticrete" class="logo-img" />
+                        </div>
+                    </div>
+
+                    <p
+                        style="font-size: 1.25rem; color: #bfdbfe; margin-bottom: 2rem; max-width: 48rem; margin-left: auto; margin-right: auto;">
+                        Your AI-powered partner for faster, smarter manufacturing decisions.
+                    </p>
+
+                    <a href="/chat" class="get-started-btn">
+                        <span>Get Started with AI Assistant</span>
+                        <i data-lucide="arrow-right" style="width: 1.25rem; height: 1.25rem;"></i>
+                    </a>
+                </div>
+
+                <!-- Welcome Section -->
+                <div class="card">
+                    <h3>
+                        <i data-lucide="check-circle"
+                            style="width: 1.5rem; height: 1.5rem; color: #60a5fa; margin-right: 0.75rem;"></i>
+                        Welcome to CORECRETE AI
+                    </h3>
+                    <p>
+                        Corecrete AI is an independently developed AI-powered Manufacturing Floor Assistant, designed to
+                        help production teams:
+                    </p>
+
+                    <div class="grid grid-3">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i data-lucide="clock" style="width: 1.25rem; height: 1.25rem; color: #60a5fa;"></i>
+                            </div>
+                            <div>
+                                <div class="feature-title">Reduce Downtime</div>
+                                <div class="feature-desc">Minimize production interruptions with AI-powered predictive
+                                    insights</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i data-lucide="shield-check"
+                                    style="width: 1.25rem; height: 1.25rem; color: #60a5fa;"></i>
+                            </div>
+                            <div>
+                                <div class="feature-title">Preserve Knowledge</div>
+                                <div class="feature-desc">Capture and share critical troubleshooting expertise across
+                                    teams</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i data-lucide="trending-up"
+                                    style="width: 1.25rem; height: 1.25rem; color: #60a5fa;"></i>
+                            </div>
+                            <div>
+                                <div class="feature-title">Faster Decisions</div>
+                                <div class="feature-desc">Make informed operational decisions with real-time AI
+                                    assistance</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technology Section -->
+                <div class="card">
+                    <h3>Built for the realities of modern manufacturing, Corecrete AI integrates:</h3>
+
+                    <div class="grid grid-3">
+                        <div style="text-align: center;">
+                            <div class="feature-icon-large">
+                                <i data-lucide="cpu" style="width: 2rem; height: 2rem; color: #60a5fa;"></i>
+                            </div>
+                            <div class="feature-title" style="margin-bottom: 0.5rem;">Retrieval-Augmented Generation
+                                (RAG)</div>
+                            <div class="feature-desc">Context-aware answers powered by your manufacturing data</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="feature-icon-large">
+                                <i data-lucide="message-square" style="width: 2rem; height: 2rem; color: #60a5fa;"></i>
+                            </div>
+                            <div class="feature-title" style="margin-bottom: 0.5rem;">Natural Language Processing (NLP)
+                            </div>
+                            <div class="feature-desc">Intuitive, human-like communication interface</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="feature-icon-large">
+                                <i data-lucide="file-text" style="width: 2rem; height: 2rem; color: #60a5fa;"></i>
+                            </div>
+                            <div class="feature-title" style="margin-bottom: 0.5rem;">Multimedia Ingestion</div>
+                            <div class="feature-desc">Process SOPs, troubleshooting guides, images, and videos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Use Cases -->
+                <div class="card">
+                    <h3>Real Impact Across Manufacturing Operations</h3>
+                    <div class="grid grid-2">
+                        <div>
+                            <h4 class="text-blue-300" style="margin-bottom: 1rem;">For Operations Teams</h4>
+                            <ul class="check-list">
+                                <li>
+                                    <i data-lucide="check-circle" class="check-icon"></i>
+                                    Step-by-step troubleshooting guidance
+                                </li>
+                                <li>
+                                    <i data-lucide="check-circle" class="check-icon"></i>
+                                    Real-time equipment diagnostics
+                                </li>
+                                <li>
+                                    <i data-lucide="check-circle" class="check-icon"></i>
+                                    Quality control best practices
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-blue-300" style="margin-bottom: 1rem;">For Maintenance Teams</h4>
+                            <ul class="check-list">
+                                <li>
+                                    <i data-lucide="check-circle" class="check-icon"></i>
+                                    Recurring issue resolution
+                                </li>
+                                <li>
+                                    <i data-lucide="check-circle" class="check-icon"></i>
+                                    Preventive maintenance scheduling
+                                </li>
+                                <li>
+                                    <i data-lucide="check-circle" class="check-icon"></i>
+                                    Knowledge preservation and sharing
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box">
+                        <p>
+                            Whether assisting operators with step-by-step troubleshooting, supporting maintenance teams
+                            in resolving recurring issues, or standardizing training for new staff, <span
+                                style="font-weight: 600; color: #93c5fd;">Corecrete AI is engineered to deliver real,
+                                measurable impact on plant performance.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Status Section -->
+                <div class="card">
+                    <h3 style="text-align: center; margin-bottom: 1rem;">Proven in Real Manufacturing Environments</h3>
+                    <p
+                        style="text-align: center; margin-bottom: 1.5rem; max-width: 48rem; margin-left: auto; margin-right: auto;">
+                        Currently in pilot use at select facilities, Corecrete AI continues to evolve with real-world
+                        feedback, becoming a trusted digital partner for manufacturing operations industry-wide.
+                    </p>
+                    <p style="text-align: center; color: #94a3b8; font-size: 0.875rem; margin-bottom: 0;">
+                        Independently developed and trademarked, Corecrete AI delivers real-time troubleshooting,
+                        preserves critical plant knowledge, and reduces downtime across manufacturing operations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+
+</html>
